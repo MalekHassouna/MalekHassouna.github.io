@@ -6,6 +6,8 @@ export const EN: Content = {
   meta: {
     homeTitle: 'Malek Hassouna | Generative AI & Agentic AI Engineer',
     cvTitle: 'Malek Hassouna’s CV | Generative AI Engineer',
+    legalTitle: 'Legal notice | Malek Hassouna',
+    notFoundTitle: 'Page not found | Malek Hassouna',
     description:
       'Malek Hassouna, Generative AI, Agentic AI and Data Science engineer in Toulouse, France: LLM multi-agent systems, RAG, production. Available now.',
     ogLocale: 'en_GB',
@@ -338,6 +340,37 @@ export const EN: Content = {
     { period: '2022 – 2025', role: 'Senior member', org: 'G2FOSS' },
   ],
 
+  legal: {
+    title: 'Legal notice',
+    updated: 'Last updated: December 2026',
+    sections: [
+      {
+        title: 'Publisher',
+        paragraphs: [
+          'This website is the personal portfolio of <strong>Malek Hassouna</strong>, a private individual based in Toulouse, France, who is also its publication director.',
+          'Contact: <strong>malekhassouna30@gmail.com</strong>',
+        ],
+      },
+      { title: 'Hosting', paragraphs: ['{hosting}'] },
+      {
+        title: 'Intellectual property',
+        paragraphs: [
+          'The texts, photographs and CV published on this website belong to Malek Hassouna. Any reproduction without permission is prohibited.',
+          'Company, school and partner logos remain the property of their respective owners; they are only used to identify the organizations mentioned in my background.',
+        ],
+      },
+      {
+        title: 'Personal data and cookies',
+        paragraphs: [
+          'This website sets no cookies and uses no analytics or advertising tools.',
+          'Your light or dark theme choice is stored only in your browser (local storage); it is never sent anywhere.',
+          'Information sent through the contact form is only used to reply to your message and is never shared with third parties.',
+          'Under the GDPR, you can request access to, correction or deletion of your data by writing to the address above, and lodge a complaint with the CNIL, the French data protection authority (cnil.fr).',
+        ],
+      },
+    ],
+  },
+
   ui: {
     skipLink: 'Skip to content',
     newTab: '(opens in a new tab)',
@@ -443,6 +476,18 @@ export const EN: Content = {
       cvDownload: 'Download PDF',
       rights: 'All rights reserved.',
       builtWith: 'Designed and built with Angular.',
+      legal: 'Legal notice',
+    },
+    legal: {
+      eyebrow: 'Legal information',
+      hostingPending: 'Hosting provider details will be added when the website goes live.',
+    },
+    notFound: {
+      eyebrow: 'Error 404',
+      title: 'This page could not be found',
+      text: 'The address may be wrong, or the page may have moved. You can go back to the home page or view my CV directly.',
+      home: 'Back to home',
+      cv: 'View my CV',
     },
     cv: {
       back: 'Back to portfolio',

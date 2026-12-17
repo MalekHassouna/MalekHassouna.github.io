@@ -27,6 +27,9 @@ export class Scrollspy {
   }
 
   stop(): void {
+    // Jamais démarré (pré-rendu au build, où window n'existe pas) : rien à arrêter
+    if (!this.ids.length) return;
+    this.ids = [];
     window.removeEventListener('scroll', this.onScroll);
     window.removeEventListener('resize', this.onScroll);
     cancelAnimationFrame(this.frame);

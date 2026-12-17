@@ -5,7 +5,7 @@ import { routes } from './app.routes';
 import { Content, SECTION_IDS } from './i18n/content';
 import { EN } from './i18n/en';
 import { FR } from './i18n/fr';
-import { I18n, langFromUrl } from './i18n/i18n';
+import { I18n, langFromUrl, pageFromPath } from './i18n/i18n';
 import { Home } from './pages/home/home';
 import { Theme } from './services/theme';
 
@@ -46,6 +46,15 @@ describe('App', () => {
     expect(el.querySelector('h1')?.textContent).toContain(EN.profile.name);
     expect(el.querySelector('#menu-principal a.cv-btn')?.getAttribute('href')).toBe('/en/cv');
     expect(el.querySelector('#experience h2')?.textContent).toContain(EN.ui.experience.title);
+  });
+
+  it('affiche la page 404 dans la langue de l’adresse, avec un lien vers l’autre langue', async () => {
+    const fixture = TestBed.createComponent(App);
+    await TestBed.inject(Router).navigateByUrl('/en/nimporte-quoi');
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('h1')?.textContent).toContain('could not be found');
+    expect(el.querySelector('.lang a[hreflang="fr"]')?.getAttribute('href')).toBe('/');
   });
 });
 
@@ -157,5 +166,13 @@ describe('Contenu FR / EN', () => {
     // Chaque langue propose le CV rédigé dans cette langue
     expect(FR.profile.cv.file).toMatch(/^documents\/.+_FR\.pdf$/);
     expect(EN.profile.cv.file).toMatch(/^documents\/.+_EN\.pdf$/);
+  });
+  it('reconnaît chaque page et traite une adresse inconnue comme une 404', () => {
+    expect(pageFromPath('/')).toBe('home');
+    expect(pageFromPath('/en/')).toBe('home');
+    expect(pageFromPath('/en/legal-notice')).toBe('legal');
+    expect(pageFromPath('/mentions-legales')).toBe('legal');
+    expect(pageFromPath('/inconnue')).toBe('notFound');
+    expect(EN.legal.sections.length).toBe(FR.legal.sections.length);
   });
 });

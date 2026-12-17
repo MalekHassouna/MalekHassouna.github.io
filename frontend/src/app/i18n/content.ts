@@ -8,6 +8,35 @@ import type { IconName } from '../shared/icon/icons';
 
 export type Lang = 'fr' | 'en';
 
+/** Pages du site ; 'notFound' pour toute adresse inconnue */
+export type Page = 'home' | 'cv' | 'legal' | 'notFound';
+
+/** Adresse de chaque page dans chaque langue */
+export const PAGE_PATHS: Record<Exclude<Page, 'notFound'>, Record<Lang, string>> = {
+  home: { fr: '/', en: '/en' },
+  cv: { fr: '/cv', en: '/en/cv' },
+  legal: { fr: '/mentions-legales', en: '/en/legal-notice' },
+};
+
+/**
+ * Adresse publique du site, sans « / » final (ex. 'https://www.exemple.fr').
+ * À renseigner à la mise en ligne : elle active les balises canonical, hreflang,
+ * og:url et og:image, qui exigent des adresses absolues.
+ */
+export const SITE_URL = '';
+
+/** Image d'aperçu des partages (LinkedIn, messageries), 1200 × 630 */
+export const OG_IMAGES: Record<Lang, string> = {
+  fr: 'og/malek-hassouna-fr.png',
+  en: 'og/malek-hassouna-en.png',
+};
+
+/**
+ * Hébergeur du site, obligatoire dans les mentions légales (loi pour la confiance
+ * dans l'économie numérique, art. 6). À renseigner à la mise en ligne.
+ */
+export const HOSTING = { name: '', address: '', website: '' };
+
 export interface Logo {
   src: string;
   /** Nom de l'organisation (texte alternatif quand le nom n'est pas écrit à côté) */
@@ -76,6 +105,8 @@ export interface Content {
   meta: {
     homeTitle: string;
     cvTitle: string;
+    legalTitle: string;
+    notFoundTitle: string;
     description: string;
     ogLocale: string;
   };
@@ -126,6 +157,8 @@ export interface Content {
   education: Education[];
   graduationPhoto: Photo & { caption: string };
   languages: { name: string; level: string; detail: string }[];
+  /** Mentions légales : paragraphes html ; {hosting} est remplacé par l'hébergeur */
+  legal: { title: string; updated: string; sections: { title: string; paragraphs: string[] }[] };
   associations: { period: string; role: string; org: string }[];
   ui: {
     skipLink: string;
@@ -213,7 +246,10 @@ export interface Content {
       cvDownload: string;
       rights: string;
       builtWith: string;
+      legal: string;
     };
+    legal: { eyebrow: string; hostingPending: string };
+    notFound: { eyebrow: string; title: string; text: string; home: string; cv: string };
     cv: {
       back: string;
       eyebrow: string;

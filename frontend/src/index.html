@@ -77,18 +77,16 @@
           .setAttribute('content', theme === 'dark' ? '#0b1626' : '#f5f7fa');
       } catch (e) {}
     </script>
+    <!-- Sans JavaScript, les pages pré-rendues restent lisibles : on affiche les blocs animés -->
+    <noscript
+      ><style>
+        .reveal {
+          opacity: 1 !important;
+        }
+      </style></noscript
+    >
   </head>
   <body>
     <app-root></app-root>
-    <noscript>
-      <p style="padding: 2rem; font-family: sans-serif">
-        Ce site nécessite JavaScript. Vous pouvez aussi
-        <a href="documents/CV_Malek_Hassouna_Ingenieur_IA_FR.pdf"
-          >télécharger le CV de Malek Hassouna (PDF)</a
-        >
-        (<a href="documents/Resume_Malek_Hassouna_AI_Engineer_EN.pdf" lang="en">English version</a
-        >).
-      </p>
-    </noscript>
   </body>
 </html>

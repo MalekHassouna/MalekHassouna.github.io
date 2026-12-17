@@ -1,10 +1,12 @@
-import { ViewportScroller } from '@angular/common';
+import { isPlatformBrowser, ViewportScroller } from '@angular/common';
 import {
   ApplicationConfig,
   inject,
+  PLATFORM_ID,
   provideAppInitializer,
   provideBrowserGlobalErrorListeners,
 } from '@angular/core';
+import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
 import {
   NavigationEnd,
   provideRouter,
@@ -27,6 +29,7 @@ function setUpNavigation(): void {
   const scroller = inject(ViewportScroller);
   const router = inject(Router);
   inject(I18n); // la langue suit l'URL dès le démarrage
+  if (!isPlatformBrowser(inject(PLATFORM_ID))) return;
 
   scroller.setOffset(() => [0, navHeight()]);
 
@@ -55,5 +58,7 @@ export const appConfig: ApplicationConfig = {
       withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' }),
     ),
     provideAppInitializer(setUpNavigation),
+    // Les pages sont pré-rendues au build : Angular reprend le HTML existant au lieu de le recréer
+    provideClientHydration(withEventReplay()),
   ],
 };
