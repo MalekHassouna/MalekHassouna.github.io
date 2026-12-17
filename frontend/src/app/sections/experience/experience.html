@@ -25,7 +25,10 @@
               </span>
               <div class="title">
                 <h3>{{ xp.role }}</h3>
-                <p class="company">{{ xp.company }}</p>
+                <p class="company">
+                  {{ xp.company }}
+                  <span class="place"><app-icon name="map-pin" />{{ xp.place }}</span>
+                </p>
               </div>
               <p class="when">
                 <span class="period">{{ xp.period }}</span>

@@ -145,11 +145,17 @@ describe('Contenu FR / EN', () => {
   it('applique la typographie française (espace insécable avant les deux-points)', () => {
     expect(FR.experiences[0].context).toContain('NSICA-IA :');
     expect(EN.experiences[0].context).toContain('platform: ');
+    // Un nombre et son unité ne sont jamais séparés en fin de ligne
+    expect(FR.experiences[1].highlights.join(' ')).toContain('85 %');
+    expect(FR.experiences[1].highlights.join(' ')).toContain('1,2 s');
+    expect(FR.skills[0].lines[0].items).toContain('LLM (Claude, GPT, Mistral, Gemini)');
   });
 
   it('pointe vers les vrais profils en ligne et le CV', () => {
     expect(FR.profile.linkedin).toBe('https://www.linkedin.com/in/malek-hassouna-7a3713247/');
     expect(FR.profile.github).toBe('https://github.com/MalekHassouna');
-    expect(FR.profile.cv.file).toMatch(/^documents\/.+\.pdf$/);
+    // Chaque langue propose le CV rédigé dans cette langue
+    expect(FR.profile.cv.file).toMatch(/^documents\/.+_FR\.pdf$/);
+    expect(EN.profile.cv.file).toMatch(/^documents\/.+_EN\.pdf$/);
   });
 });

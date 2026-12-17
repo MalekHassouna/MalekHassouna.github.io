@@ -1,4 +1,4 @@
-// Site content in English (faithful translation of the French CV).
+// Site content in English (faithful to the English CV).
 import { CONTACT, Content, CV_FILES, LOGOS, PHOTOS, STACKS, STRIP_LOGOS } from './content';
 
 export const EN: Content = {
@@ -17,11 +17,10 @@ export const EN: Content = {
     pitch:
       'I design and ship LLM-based multi-agent systems to production, from RAG architecture to industrialization on distributed infrastructure.',
     statusLine: 'Available now · Permanent role',
-    contract: 'permanent role in Generative AI, Agentic AI or Data Science',
+    contract: 'permanent full-time role in Generative AI, Agentic AI or Data Science',
     city: 'Toulouse',
     mobility: 'open to relocation anywhere in France',
-    // The English CV is on its way: until then, the French PDF is offered
-    cv: { file: CV_FILES.fr, inThisLanguage: false, size: '117 KB' },
+    cv: { file: CV_FILES.en, size: '120 KB' },
     portrait: { ...PHOTOS.portrait, alt: 'Portrait of Malek Hassouna in a suit' },
   },
 
@@ -57,7 +56,7 @@ export const EN: Content = {
     {
       icon: 'briefcase',
       label: 'Looking for',
-      value: 'Permanent role (CDI) in Generative AI, Agentic AI or Data Science',
+      value: 'Permanent full-time role in Generative AI, Agentic AI or Data Science',
     },
     { icon: 'calendar', label: 'Availability', value: 'Immediate' },
     { icon: 'map-pin', label: 'Location', value: 'Toulouse, open to relocation across France' },
@@ -76,26 +75,31 @@ export const EN: Content = {
       logo: LOGOS.adonis,
       period: 'April 2026 – September 2026',
       duration: '6 months',
+      place: 'Toulouse, France',
       context:
-        'NSICA-IA platform: LLM-generated training books and assessments, integrated into the SICA business ERP.',
+        'NSICA-IA platform: LLM-generated course books and assessments, integrated into the SICA business ERP.',
       highlights: [
-        'Designed, built and shipped to production <strong>two LLM multi-agent microservices</strong>: <strong class="nw">Generation-Ouvrage</strong> turns official PDF curricula (French vocational qualifications and BTS) into sourced, illustrated training books, and <strong class="nw">Generation-Evaluation</strong> derives assessments, multiple-choice quizzes and gamified formats from them.',
-        'Specialized agents (writing, review, judge, verification) with Pydantic structured outputs, <strong>hybrid RAG</strong> (web and Qdrant), cross-model <strong class="nw">LLM-as-a-judge</strong> and fact-checking through controlled citations; model selection through a <strong>benchmark of 6 LLMs</strong>.',
-        'Industrialization: asynchronous, distributed execution (<strong>Celery, Redis</strong>), PDF rendering with ReportLab, <strong>Docker</strong> deployment on a Proxmox VM with <strong>GitLab CI/CD</strong> and automated tests.',
+        'Designed, built and deployed <strong>two LLM multi-agent microservices</strong> to production: <strong class="nw">Generation-Ouvrage</strong> (turns official PDF curricula for French vocational qualifications and BTS diplomas into sourced, illustrated course books) and <strong class="nw">Generation-Evaluation</strong> (assessments, MCQs, gamified formats).',
+        'Orchestrated specialized agents (writing, review, judge, verification) with Pydantic structured outputs, <strong>hybrid RAG</strong> (trust-tiered web search and Qdrant), cross-model <strong class="nw">LLM-as-a-judge</strong> and citation-based fact-checking; selected models through a <strong class="nw">6-LLM benchmark</strong>.',
+        'Engineered asynchronous, distributed execution (<strong>Celery, Redis</strong>): campaign dispatcher, memory-aware admission, idempotency and dead-letter queue; PDF rendering with ReportLab; <strong>Docker</strong> deployment on Proxmox VMs with <strong>GitLab CI/CD</strong> and automated tests.',
       ],
       stack: STACKS.adonis,
       caseStudy: 'case-study',
     },
     {
-      role: 'Final-year internship',
+      role: 'AI & Full-Stack Engineer, final-year internship',
       company: 'EY Tunisia',
       logo: LOGOS.ey,
       period: 'February 2025 – July 2025',
       duration: '6 months',
-      context: 'EY Talent Finder, an intelligent recruitment platform.',
+      place: 'Tunis, Tunisia',
+      context:
+        'EY Talent Finder: AI-powered recruitment platform, from CV upload to candidate technical assessment.',
       highlights: [
-        'Résumé analysis, <strong>embeddings</strong> and <strong>similarity</strong> scoring for candidate–job matching.',
-        'Continuous integration and delivery (<strong>CI/CD</strong>).',
+        'Designed and built the platform following <strong>Clean Architecture</strong>: <strong>.NET 8</strong> REST API (C#), <strong>Angular</strong>, SQL Server and <strong>FastAPI AI microservices</strong>.',
+        'Automated CV parsing (NLP) and <strong>semantic candidate–job matching</strong> (embeddings, cosine similarity): <strong>1.2 s per CV</strong> and <strong>under 100 ms per match</strong>.',
+        'Developed <strong>LLM-based generation of technical tests</strong> (Gemini 1.5 Flash, selected over GPT-4 and LLaMA) with semantic scoring of answers.',
+        'Secured the platform (<strong>JWT</strong> authentication, role-based access, proctored tests) and <strong>delivered 85% of the scope</strong> over 5 Scrum sprints with <strong>Azure DevOps CI/CD</strong>.',
       ],
       stack: STACKS.ey,
     },
@@ -105,9 +109,10 @@ export const EN: Content = {
       logo: LOGOS.b2m,
       period: 'July 2024 – August 2024',
       duration: '2 months',
+      place: 'Tunis, Tunisia',
       context: 'Purchasing module for Microsoft Dynamics 365 Business Central.',
       highlights: [
-        'Standardized the Purchasing module and prepared its publication on the <strong>Microsoft AppSource</strong> marketplace.',
+        'Standardized a purchasing module and prepared its release on the <strong>Microsoft AppSource</strong> marketplace.',
       ],
       stack: ['Dynamics 365 Business Central', 'AL language', 'Git', 'Azure DevOps'],
     },
@@ -117,13 +122,13 @@ export const EN: Content = {
     name: 'NSICA-IA',
     company: 'Groupe Adonis',
     period: 'April – September 2026',
-    headline: 'From official curricula to training books, generated and verified by LLMs',
+    headline: 'From official curricula to course books, generated and verified by LLMs',
     intro:
-      'A Groupe Adonis platform integrated into the SICA business ERP. During my final-year internship, I designed, built and shipped two LLM multi-agent microservices to production.',
+      'A Groupe Adonis platform integrated into the SICA business ERP. During my final-year internship, I designed, built and deployed two LLM multi-agent microservices to production.',
     services: [
       {
         name: 'Generation-Ouvrage',
-        text: 'Turns official PDF curricula (French vocational qualifications and BTS) into sourced, illustrated training books.',
+        text: 'Turns official PDF curricula for French vocational qualifications and BTS diplomas into sourced, illustrated course books.',
       },
       {
         name: 'Generation-Evaluation',
@@ -136,47 +141,47 @@ export const EN: Content = {
         { title: 'FastAPI service' },
         {
           title: 'Celery + Redis',
-          detail: 'campaign dispatcher, memory admission, idempotency, dead-letter queue',
+          detail: 'campaign dispatcher, memory-aware admission, idempotency, dead-letter queue',
         },
       ],
       agents: [
         { title: 'Writing agent' },
         { title: 'Review agent' },
         { title: 'Judge agent', detail: 'cross-model LLM-as-a-judge' },
-        { title: 'Verification agent', detail: 'fact-checking through controlled citations' },
+        { title: 'Verification agent', detail: 'citation-based fact-checking' },
       ],
       knowledge: {
         title: 'Hybrid RAG',
-        detail: 'trust-ranked web search + Qdrant vector database',
+        detail: 'trust-tiered web search + Qdrant vector database',
       },
       outputs: [
-        { title: 'Training book', detail: 'sourced, illustrated PDF (ReportLab)' },
+        { title: 'Course book', detail: 'sourced, illustrated PDF (ReportLab)' },
         { title: 'Assessments', detail: 'quizzes and gamified formats' },
       ],
       target: 'SICA business ERP',
     },
     models: STACKS.models,
-    infra: ['Docker', 'Proxmox VM', 'GitLab CI/CD', 'PostgreSQL', 'Automated tests'],
+    infra: ['Docker', 'Proxmox VMs', 'GitLab CI/CD', 'PostgreSQL', 'Automated tests'],
     points: [
       {
         icon: 'shield',
         title: 'Content reliability',
-        text: 'A judge agent backed by a different model (cross-model <span class="nw">LLM-as-a-judge</span>), fact-checking through controlled citations, and structured outputs validated with Pydantic.',
+        text: 'A judge agent backed by a different model (cross-model <span class="nw">LLM-as-a-judge</span>), citation-based fact-checking, and structured outputs validated with Pydantic.',
       },
       {
         icon: 'search',
         title: 'Hybrid RAG',
-        text: 'Web search ranked by source trust levels, combined with a Qdrant vector database.',
+        text: 'Trust-tiered web search, combined with a Qdrant vector database.',
       },
       {
         icon: 'layers',
         title: 'Distributed execution',
-        text: 'Asynchronous Celery and Redis tasks: campaign dispatcher, memory admission, idempotency and dead-letter queue.',
+        text: 'Asynchronous Celery and Redis tasks: campaign dispatcher, memory-aware admission, idempotency and dead-letter queue.',
       },
       {
         icon: 'git-branch',
         title: 'Industrialization',
-        text: 'Docker containers on a Proxmox VM, GitLab CI/CD, automated tests and PDF rendering with ReportLab.',
+        text: 'Docker containers on Proxmox VMs, GitLab CI/CD, automated tests and PDF rendering with ReportLab.',
       },
     ],
   },
@@ -243,7 +248,7 @@ export const EN: Content = {
       lines: [
         {
           items: [
-            'LLMs (Claude, GPT, Mistral)',
+            'LLMs (Claude, GPT, Mistral, Gemini)',
             'Hybrid RAG',
             'Multi-agent systems',
             'LLM-as-a-judge',
@@ -258,7 +263,7 @@ export const EN: Content = {
       ],
     },
     {
-      name: 'Evaluation & retrieval',
+      name: 'Evaluation & research',
       icon: 'chart',
       lines: [
         { items: ['LLM benchmarking', 'Embeddings', 'Cosine similarity', ...STACKS.evaluation] },
@@ -300,14 +305,14 @@ export const EN: Content = {
     {
       school: 'National Engineering School of Tunis (ENIT)',
       degree:
-        'Engineering degree in Information and Communication Technologies, Data Science track',
+        'Engineering degree (Master’s level) in Information and Communication Technologies, Data Science track',
       period: '2022 – 2025',
       place: 'Tunis, Tunisia',
       logos: [LOGOS.enit],
     },
     {
       school: 'Preparatory Institute for Engineering Studies of Tunis (IPEIT)',
-      degree: 'Two-year preparatory program in Mathematics and Physics',
+      degree: 'Intensive preparatory program in Mathematics and Physics',
       period: '2020 – 2022',
       place: 'Tunis, Tunisia',
       logos: [LOGOS.ipeit],
@@ -322,13 +327,13 @@ export const EN: Content = {
 
   languages: [
     { name: 'French', level: 'C1', detail: 'TCF-TP, advanced' },
-    { name: 'English', level: 'Pro', detail: 'Professional proficiency' },
+    { name: 'English', level: 'Pro', detail: 'Professional working proficiency' },
     { name: 'Arabic', level: 'Native', detail: 'Mother tongue' },
     { name: 'German', level: 'A2', detail: 'Elementary' },
   ],
 
   associations: [
-    { period: '2023 – 2024', role: 'President of the Computer Society chapter', org: 'IEEE ENIT' },
+    { period: '2023 – 2024', role: 'Chair', org: 'IEEE Computer Society ENIT' },
     { period: '2022 – 2025', role: 'Senior member', org: 'IEEE ENIT' },
     { period: '2022 – 2025', role: 'Senior member', org: 'G2FOSS' },
   ],
@@ -350,7 +355,7 @@ export const EN: Content = {
       langNames: { fr: 'Français', en: 'English' },
     },
     hero: {
-      downloadCv: 'Download my CV (FR)',
+      downloadCv: 'Download my CV',
       contact: 'Get in touch',
       socials: 'Find me online',
       emailMe: 'Send me an email',
@@ -380,11 +385,11 @@ export const EN: Content = {
       live: 'In production',
       columns: ['Input', 'Orchestration', 'Specialized agents', 'Outputs'],
       models: 'Models',
-      modelsNote: 'selected after benchmarking 6 LLMs',
+      modelsNote: 'selected after benchmarking 6\u00a0LLMs',
       infra: 'Infrastructure',
       points: 'Key points',
       diagramCaption:
-        'NSICA-IA architecture: an official PDF curriculum is handled by a FastAPI service and Celery and Redis tasks, then processed by specialized agents (writing, review, judge, verification) grounded in hybrid RAG; the resulting PDF training books and assessments are integrated into the SICA ERP.',
+        'NSICA-IA architecture: an official PDF curriculum is handled by a FastAPI service and Celery and Redis tasks, then processed by specialized agents (writing, review, judge, verification) grounded in hybrid RAG; the resulting PDF course books and assessments are integrated into the SICA ERP.',
     },
     projects: {
       eyebrow: 'Projects',
@@ -403,12 +408,12 @@ export const EN: Content = {
       title: 'Education and background',
       lead: 'An ICT engineering degree (Data Science track) in Tunis, complemented by a specialization in AI and big data in Toulouse.',
       languages: 'Languages',
-      associations: 'Student organizations',
+      associations: 'Leadership & activities',
     },
     contact: {
       eyebrow: 'Contact',
       title: 'Let’s work together',
-      lead: 'I am looking for a <strong>permanent role in Generative AI, Agentic AI or Data Science</strong>. Available now, based in Toulouse and open to relocation anywhere in France.',
+      lead: 'I am looking for a <strong>permanent full-time role in Generative AI, Agentic AI or Data Science</strong>. Available now, based in Toulouse and open to relocation anywhere in France.',
       email: 'Email',
       copy: 'Copy',
       copied: 'Copied',
@@ -435,7 +440,7 @@ export const EN: Content = {
       navigation: 'Navigation',
       cv: 'CV',
       cvOnline: 'View online',
-      cvDownload: 'Download PDF (French)',
+      cvDownload: 'Download PDF',
       rights: 'All rights reserved.',
       builtWith: 'Designed and built with Angular.',
     },
@@ -443,12 +448,10 @@ export const EN: Content = {
       back: 'Back to portfolio',
       eyebrow: 'Curriculum vitae',
       title: 'Malek Hassouna’s CV',
-      subtitle: 'Generative AI & Agentic AI Engineer · one page',
-      notice:
-        'The English version of my CV is on its way. In the meantime, the PDF below is in French.',
-      download: 'Download PDF (French)',
+      subtitle: 'Generative AI & Agentic AI Engineer · English version, one page',
+      download: 'Download PDF',
       openTab: 'Open in a new tab',
-      iframeTitle: 'Malek Hassouna’s CV (PDF, French)',
+      iframeTitle: 'Malek Hassouna’s CV (PDF)',
       mobileTitle: 'CV in PDF format',
       mobileText: 'On mobile, the CV opens in your device’s viewer.',
       open: 'Open the CV',

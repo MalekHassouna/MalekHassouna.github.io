@@ -30,10 +30,6 @@
       }
     </div>
 
-    @if (ui.notice) {
-      <p class="notice"><app-icon name="globe" /> {{ ui.notice }}</p>
-    }
-
     @if (desktop()) {
       <div class="viewer card">
         <iframe [src]="pdfUrl()" [title]="ui.iframeTitle"></iframe>

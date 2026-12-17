@@ -29,7 +29,7 @@ const FR_RAW: Content = {
     contract: 'CDI en IA générative, IA agentique ou Data Science',
     city: 'Toulouse',
     mobility: 'mobile dans toute la France',
-    cv: { file: CV_FILES.fr, inThisLanguage: true, size: '117 Ko' },
+    cv: { file: CV_FILES.fr, size: '121 Ko' },
     portrait: { ...PHOTOS.portrait, alt: 'Portrait de Malek Hassouna en costume' },
   },
 
@@ -87,26 +87,31 @@ const FR_RAW: Content = {
       logo: LOGOS.adonis,
       period: 'Avril 2026 – Septembre 2026',
       duration: '6 mois',
+      place: 'Toulouse, France',
       context:
         'Plateforme NSICA-IA : ouvrages pédagogiques et évaluations générés par LLM, intégrés à l’ERP métier SICA.',
       highlights: [
-        'Conception, développement et mise en production de <strong>deux microservices LLM multi-agents</strong> : <strong class="nw">Generation-Ouvrage</strong> transforme des référentiels officiels PDF (Titres Professionnels, BTS) en ouvrages pédagogiques sourcés et illustrés, et <strong class="nw">Generation-Evaluation</strong> en dérive des évaluations, des QCM et des formats ludiques.',
-        'Agents spécialisés (rédaction, relecture, juge, vérification) avec sorties structurées Pydantic, <strong>RAG hybride</strong> (web et Qdrant), <strong class="nw">LLM-as-a-judge</strong> inter-modèles et vérification des faits par citation contrôlée ; choix des modèles par un <strong>benchmark de 6 LLM</strong>.',
-        'Industrialisation : exécution asynchrone et distribuée (<strong>Celery, Redis</strong>), rendu PDF avec ReportLab, déploiement <strong>Docker</strong> sur VM Proxmox avec <strong>CI/CD GitLab</strong> et tests automatisés.',
+        'Conçu, développé et mis en production <strong>deux microservices LLM multi-agents</strong> : <strong class="nw">Generation-Ouvrage</strong> (référentiels PDF de Titres Professionnels et BTS vers des ouvrages pédagogiques sourcés et illustrés) et <strong class="nw">Generation-Evaluation</strong> (évaluations, QCM, formats ludiques).',
+        'Orchestré des agents spécialisés (rédaction, relecture, juge, vérification) avec sorties structurées Pydantic, <strong>RAG hybride</strong> (web par niveaux de confiance et Qdrant), <strong class="nw">LLM-as-a-judge</strong> inter-modèles et vérification des faits par citation contrôlée ; modèles choisis par un <strong>benchmark de 6 LLM</strong>.',
+        'Industrialisé l’exécution asynchrone et distribuée (<strong>Celery, Redis</strong>) : répartiteur de campagnes, admission mémoire, idempotence, file des échecs ; rendu PDF ReportLab ; déploiement <strong>Docker</strong> sur VM Proxmox, <strong>CI/CD GitLab</strong> et tests automatisés.',
       ],
       stack: STACKS.adonis,
       caseStudy: 'case-study',
     },
     {
-      role: 'Stage de fin d’études',
+      role: 'Ingénieur IA et développement full-stack, stage de fin d’études',
       company: 'EY Tunisie',
       logo: LOGOS.ey,
       period: 'Février 2025 – Juillet 2025',
       duration: '6 mois',
-      context: 'EY Talent Finder, plateforme de recrutement intelligente.',
+      place: 'Tunis, Tunisie',
+      context:
+        'EY Talent Finder : plateforme de recrutement intelligente, du dépôt du CV à l’évaluation technique des candidats.',
       highlights: [
-        'Analyse de CV, <strong>embeddings</strong> et calcul de <strong>similarité</strong> pour l’appariement candidat-offre.',
-        'Intégration et déploiement continus (<strong>CI/CD</strong>).',
+        'Conçu et développé la plateforme en <strong>Clean Architecture</strong> : API REST <strong>.NET 8</strong> (C#), <strong>Angular</strong>, SQL Server et <strong>microservices IA FastAPI</strong>.',
+        'Automatisé le parsing des CV (NLP) et le <strong>matching sémantique</strong> candidat-offre (embeddings, similarité cosinus) : <strong>1,2 s par CV</strong>, <strong>moins de 100 ms</strong> par appariement.',
+        'Développé la <strong>génération de tests techniques par LLM</strong> (Gemini 1.5 Flash, retenu face à GPT-4 et LLaMA) et leur notation sémantique.',
+        'Sécurisé la plateforme (authentification <strong>JWT</strong>, rôles, tests surveillés) et <strong>livré 85 % du périmètre</strong> en 5 sprints Scrum avec <strong>CI/CD Azure DevOps</strong>.',
       ],
       stack: STACKS.ey,
     },
@@ -116,9 +121,10 @@ const FR_RAW: Content = {
       logo: LOGOS.b2m,
       period: 'Juillet 2024 – Août 2024',
       duration: '2 mois',
+      place: 'Tunis, Tunisie',
       context: 'Module Achats pour Microsoft Dynamics 365 Business Central.',
       highlights: [
-        'Standardisation du module Achats et préparation de sa publication sur la place de marché <strong>Microsoft AppSource</strong>.',
+        'Standardisé un module Achats et préparé sa publication sur la place de marché <strong>Microsoft AppSource</strong>.',
       ],
       stack: ['Dynamics 365 Business Central', 'Langage AL', 'Git', 'Azure DevOps'],
     },
@@ -254,7 +260,7 @@ const FR_RAW: Content = {
       lines: [
         {
           items: [
-            'LLM (Claude, GPT, Mistral)',
+            'LLM (Claude, GPT, Mistral, Gemini)',
             'RAG hybride',
             'Systèmes multi-agents',
             'LLM-as-a-judge',
@@ -339,7 +345,7 @@ const FR_RAW: Content = {
   ],
 
   associations: [
-    { period: '2023 – 2024', role: 'Président du chapitre Computer Society', org: 'IEEE ENIT' },
+    { period: '2023 – 2024', role: 'Président', org: 'IEEE Computer Society ENIT' },
     { period: '2022 – 2025', role: 'Membre senior', org: 'IEEE ENIT' },
     { period: '2022 – 2025', role: 'Membre senior', org: 'G2FOSS' },
   ],
