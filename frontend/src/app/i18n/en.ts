@@ -364,7 +364,8 @@ export const EN: Content = {
         paragraphs: [
           'This website sets no cookies and uses no analytics or advertising tools.',
           'Your light or dark theme choice is stored only in your browser (local storage); it is never sent anywhere.',
-          'Information sent through the contact form is only used to reply to your message and is never shared with third parties.',
+          'Information sent through the contact form (name, email, company and message) is stored in a protected database and forwarded to me by email, only to reply to your request. It is automatically deleted after 12 months and never shared with third parties.',
+          'To prevent abuse, your IP address is kept in memory for one hour at most; it is never stored.',
           'Under the GDPR, you can request access to, correction or deletion of your data by writing to the address above, and lodge a complaint with the CNIL, the French data protection authority (cnil.fr).',
         ],
       },
@@ -456,15 +457,27 @@ export const EN: Content = {
       formTitle: 'Send me a message',
       required: 'Fields marked with an asterisk (*) are required.',
       name: 'Name',
+      emailLabel: 'Email',
       company: 'Company',
       optional: '(optional)',
       message: 'Message',
       nameError: 'Please enter your name.',
+      emailError: 'Please enter a valid email address so I can reply.',
       messageError: 'Your message must be at least 10 characters long.',
+      honeypot: 'Leave this field empty',
       submit: 'Send message',
-      note: 'Your email app opens with the message ready to send.',
-      fallback: 'If your email app did not open, write to me directly at',
-      subject: 'Portfolio contact',
+      sending: 'Sending…',
+      sentTitle: 'Message sent',
+      sentText:
+        'Thank you, your message has arrived. I will reply as soon as possible to the address you provided.',
+      sendAnother: 'Send another message',
+      errorInvalid: 'Some fields need to be corrected.',
+      errorRateLimited:
+        'You have sent several messages in a short time. Please try again in an hour, or email me directly at',
+      errorUnavailable:
+        'Your message could not be sent. Please try again in a moment, or email me directly at',
+      privacy: 'Your details are only used to reply to you.',
+      privacyLink: 'Learn more',
     },
     footer: {
       tagline:

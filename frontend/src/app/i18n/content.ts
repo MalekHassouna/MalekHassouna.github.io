@@ -227,15 +227,27 @@ export interface Content {
       formTitle: string;
       required: string;
       name: string;
+      emailLabel: string;
       company: string;
       optional: string;
       message: string;
       nameError: string;
+      emailError: string;
       messageError: string;
+      /** Libellé du champ piège anti-robots (invisible) */
+      honeypot: string;
       submit: string;
-      note: string;
-      fallback: string;
-      subject: string;
+      sending: string;
+      sentTitle: string;
+      sentText: string;
+      sendAnother: string;
+      errorInvalid: string;
+      /** Suivi de l'adresse e-mail de secours */
+      errorRateLimited: string;
+      /** Suivi de l'adresse e-mail de secours */
+      errorUnavailable: string;
+      privacy: string;
+      privacyLink: string;
     };
     footer: {
       tagline: string;

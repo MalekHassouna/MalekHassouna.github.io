@@ -64,73 +64,153 @@
       novalidate
       appReveal
       [revealDelay]="120"
+      [attr.aria-busy]="status() === 'sending'"
     >
-      <h3>{{ ui.formTitle }}</h3>
-      <p class="required">{{ ui.required }}</p>
+      @if (status() === 'sent') {
+        <div class="success" tabindex="-1" role="status">
+          <span class="s-icon"><app-icon name="check" /></span>
+          <h3>{{ ui.sentTitle }}</h3>
+          <p>{{ ui.sentText }}</p>
+          <button type="button" class="btn small" (click)="sendAnother()">
+            {{ ui.sendAnother }}
+          </button>
+        </div>
+      } @else {
+        <h3>{{ ui.formTitle }}</h3>
+        <p class="required">{{ ui.required }}</p>
 
-      @let nameError = name.invalid && (name.touched || f.submitted);
-      <div class="field">
-        <label for="c-name">{{ ui.name }} <span aria-hidden="true">*</span></label>
-        <input
-          id="c-name"
-          name="name"
-          [(ngModel)]="form.name"
-          #name="ngModel"
-          required
-          autocomplete="name"
-          [attr.aria-invalid]="nameError"
-          [attr.aria-describedby]="nameError ? 'c-name-err' : null"
-        />
-        @if (nameError) {
-          <p class="error" id="c-name-err">{{ ui.nameError }}</p>
+        @let nameError = (name.invalid && (name.touched || f.submitted)) || !!serverErrors().name;
+        <div class="field">
+          <label for="c-name">{{ ui.name }} <span aria-hidden="true">*</span></label>
+          <input
+            id="c-name"
+            name="name"
+            [(ngModel)]="form.name"
+            (ngModelChange)="clearServerError('name')"
+            #name="ngModel"
+            required
+            [maxlength]="limits.name"
+            autocomplete="name"
+            [attr.aria-invalid]="nameError"
+            [attr.aria-describedby]="nameError ? 'c-name-err' : null"
+          />
+          @if (nameError) {
+            <p class="error" id="c-name-err">{{ ui.nameError }}</p>
+          }
+        </div>
+
+        @let emailError =
+          (email.invalid && (email.touched || f.submitted)) || !!serverErrors().email;
+        <div class="field">
+          <label for="c-email">{{ ui.emailLabel }} <span aria-hidden="true">*</span></label>
+          <input
+            id="c-email"
+            name="email"
+            type="email"
+            inputmode="email"
+            [(ngModel)]="form.email"
+            (ngModelChange)="clearServerError('email')"
+            #email="ngModel"
+            required
+            pattern="[^\s@]+@[^\s@]+\.[^\s@]+"
+            [maxlength]="limits.email"
+            autocomplete="email"
+            spellcheck="false"
+            [attr.aria-invalid]="emailError"
+            [attr.aria-describedby]="emailError ? 'c-email-err' : null"
+          />
+          @if (emailError) {
+            <p class="error" id="c-email-err">{{ ui.emailError }}</p>
+          }
+        </div>
+
+        <div class="field">
+          <label for="c-company"
+            >{{ ui.company }} <small>{{ ui.optional }}</small></label
+          >
+          <input
+            id="c-company"
+            name="company"
+            [(ngModel)]="form.company"
+            [maxlength]="limits.company"
+            autocomplete="organization"
+          />
+        </div>
+
+        @let messageError =
+          (message.invalid && (message.touched || f.submitted)) || !!serverErrors().message;
+        <div class="field">
+          <label for="c-message">{{ ui.message }} <span aria-hidden="true">*</span></label>
+          <textarea
+            id="c-message"
+            name="message"
+            rows="5"
+            [(ngModel)]="form.message"
+            (ngModelChange)="clearServerError('message')"
+            #message="ngModel"
+            required
+            [minlength]="limits.messageMin"
+            [maxlength]="limits.message"
+            [attr.aria-invalid]="messageError"
+            [attr.aria-describedby]="messageError ? 'c-message-err' : null"
+          ></textarea>
+          @if (messageError) {
+            <p class="error" id="c-message-err">{{ ui.messageError }}</p>
+          }
+        </div>
+
+        <!-- Champ piège anti-robots : invisible et inaccessible pour les humains -->
+        <div class="hp" aria-hidden="true">
+          <label for="c-website">{{ ui.honeypot }}</label>
+          <input
+            id="c-website"
+            name="website"
+            [(ngModel)]="form.website"
+            tabindex="-1"
+            autocomplete="off"
+          />
+        </div>
+
+        @if (failure(); as kind) {
+          <div class="alert" role="alert">
+            @switch (kind) {
+              @case ('invalid') {
+                {{ ui.errorInvalid }}
+              }
+              @case ('rate_limited') {
+                {{ ui.errorRateLimited }}
+                <a [href]="'mailto:' + p.email">{{ p.email }}</a
+                >.
+              }
+              @default {
+                {{ ui.errorUnavailable }}
+                <a [href]="'mailto:' + p.email">{{ p.email }}</a
+                >.
+              }
+            }
+          </div>
         }
-      </div>
 
-      <div class="field">
-        <label for="c-company"
-          >{{ ui.company }} <small>{{ ui.optional }}</small></label
+        <button
+          class="btn primary"
+          type="submit"
+          [attr.aria-disabled]="status() === 'sending' ? 'true' : null"
         >
-        <input
-          id="c-company"
-          name="company"
-          [(ngModel)]="form.company"
-          autocomplete="organization"
-        />
-      </div>
+          @if (status() === 'sending') {
+            <span class="spinner" aria-hidden="true"></span>
+            {{ ui.sending }}
+          } @else {
+            {{ ui.submit }}
+            <app-icon name="arrow-right" class="nudge" />
+          }
+        </button>
 
-      @let messageError = message.invalid && (message.touched || f.submitted);
-      <div class="field">
-        <label for="c-message">{{ ui.message }} <span aria-hidden="true">*</span></label>
-        <textarea
-          id="c-message"
-          name="message"
-          rows="5"
-          [(ngModel)]="form.message"
-          #message="ngModel"
-          required
-          minlength="10"
-          [attr.aria-invalid]="messageError"
-          [attr.aria-describedby]="messageError ? 'c-message-err' : null"
-        ></textarea>
-        @if (messageError) {
-          <p class="error" id="c-message-err">{{ ui.messageError }}</p>
-        }
-      </div>
-
-      <button class="btn primary" type="submit">
-        {{ ui.submit }}
-        <app-icon name="arrow-right" class="nudge" />
-      </button>
-
-      <p class="note" aria-live="polite">
-        @if (sent()) {
-          {{ ui.fallback }}
-          <a [href]="'mailto:' + p.email">{{ p.email }}</a
+        <p class="note">
+          {{ ui.privacy }}
+          <a [routerLink]="i18n.legalPage()">{{ ui.privacyLink }}</a
           >.
-        } @else {
-          {{ ui.note }}
-        }
-      </p>
+        </p>
+      }
     </form>
   </div>
 </section>

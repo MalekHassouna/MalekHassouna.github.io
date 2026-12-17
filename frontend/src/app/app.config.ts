@@ -1,4 +1,5 @@
 import { isPlatformBrowser, ViewportScroller } from '@angular/common';
+import { provideHttpClient, withFetch } from '@angular/common/http';
 import {
   ApplicationConfig,
   inject,
@@ -53,6 +54,8 @@ function setUpNavigation(): void {
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
+    // Appels à l'API (formulaire de contact) avec fetch, compatible avec le pré-rendu
+    provideHttpClient(withFetch()),
     provideRouter(
       routes,
       withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' }),
