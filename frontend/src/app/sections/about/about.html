@@ -1,0 +1,31 @@
+@let t = i18n.t();
+<section id="about" class="section alt" aria-labelledby="about-title">
+  <div class="container about-grid">
+    <div class="text">
+      <div class="section-head" appReveal>
+        <span class="eyebrow"><span class="num">01</span> {{ t.ui.about.eyebrow }}</span>
+        <h2 id="about-title">{{ t.about.headline }}</h2>
+      </div>
+
+      @for (p of t.about.paragraphs; track $index; let first = $first) {
+        <p [class.first]="first" appReveal [revealDelay]="$index * 70" [innerHTML]="p"></p>
+      }
+    </div>
+
+    <aside class="brief card" aria-labelledby="brief-title" appReveal [revealDelay]="120">
+      <h3 id="brief-title">{{ t.ui.about.brief }}</h3>
+      <dl>
+        @for (f of t.quickFacts; track f.label) {
+          <div>
+            <dt><app-icon [name]="f.icon" /> {{ f.label }}</dt>
+            <dd>{{ f.value }}</dd>
+          </div>
+        }
+      </dl>
+      <a class="link-arrow" [routerLink]="i18n.cvPage()">
+        {{ t.ui.about.fullCv }}
+        <app-icon name="arrow-right" />
+      </a>
+    </aside>
+  </div>
+</section>

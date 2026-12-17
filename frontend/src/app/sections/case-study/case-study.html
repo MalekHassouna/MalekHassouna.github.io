@@ -1,0 +1,143 @@
+@let t = i18n.t();
+@let cs = t.caseStudy;
+@let ui = t.ui.caseStudy;
+<section id="case-study" class="section alt" aria-labelledby="case-study-title">
+  <div class="container">
+    <div class="head-grid">
+      <div class="section-head" appReveal>
+        <span class="eyebrow"><span class="num">03</span> {{ ui.eyebrow }}</span>
+        <h2 id="case-study-title">
+          <span class="name">{{ cs.name }}</span>
+          {{ cs.headline }}
+        </h2>
+        <p class="lead">{{ cs.intro }}</p>
+        <p class="meta">
+          <span><app-icon name="briefcase" /> {{ cs.company }}</span>
+          <span><app-icon name="calendar" /> {{ cs.period }}</span>
+        </p>
+      </div>
+
+      <ul class="services">
+        @for (s of cs.services; track s.name; let i = $index) {
+          <li class="card" appReveal [revealDelay]="100 + i * 80">
+            <p class="overline">{{ ui.microservice }} {{ i + 1 }}</p>
+            <h3>{{ s.name }}</h3>
+            <p>{{ s.text }}</p>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <!-- Schéma d'architecture -->
+    <figure class="diagram card" appReveal aria-labelledby="diagram-caption">
+      <div class="bar">
+        <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="path">nsica-ia / architecture</span>
+        <span class="live"><span class="dot" aria-hidden="true"></span> {{ ui.live }}</span>
+      </div>
+
+      <div class="flow" aria-hidden="true">
+        <div class="col">
+          <p class="col-label"><span>01</span> {{ ui.columns[0] }}</p>
+          <div class="node io">
+            <app-icon name="file" />
+            <div>
+              <strong>{{ cs.flow.input.title }}</strong>
+              <span>{{ cs.flow.input.detail }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col">
+          <p class="col-label"><span>02</span> {{ ui.columns[1] }}</p>
+          @for (n of cs.flow.orchestration; track n.title) {
+            <div class="node">
+              <app-icon name="layers" />
+              <div>
+                <strong>{{ n.title }}</strong>
+                @if (n.detail) {
+                  <span>{{ n.detail }}</span>
+                }
+              </div>
+            </div>
+          }
+        </div>
+
+        <div class="col agents">
+          <p class="col-label"><span>03</span> {{ ui.columns[2] }}</p>
+          <ul class="chain">
+            @for (a of cs.flow.agents; track a.title; let i = $index) {
+              <li [style.--i]="i">
+                <span class="step"></span>
+                <div>
+                  <strong>{{ a.title }}</strong>
+                  @if (a.detail) {
+                    <span>{{ a.detail }}</span>
+                  }
+                </div>
+              </li>
+            }
+          </ul>
+          <div class="node knowledge">
+            <app-icon name="search" />
+            <div>
+              <strong>{{ cs.flow.knowledge.title }}</strong>
+              <span>{{ cs.flow.knowledge.detail }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col">
+          <p class="col-label"><span>04</span> {{ ui.columns[3] }}</p>
+          @for (o of cs.flow.outputs; track o.title) {
+            <div class="node io">
+              <app-icon name="check" />
+              <div>
+                <strong>{{ o.title }}</strong>
+                <span>{{ o.detail }}</span>
+              </div>
+            </div>
+          }
+          <div class="node target">
+            <app-icon name="arrow-right" />
+            <strong>{{ cs.flow.target }}</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="foot">
+        <p>
+          <span class="k">{{ ui.models }}</span>
+          <span class="chips">
+            @for (m of cs.models; track m) {
+              <span>{{ m }}</span>
+            }
+          </span>
+          <em>{{ ui.modelsNote }}</em>
+        </p>
+        <p>
+          <span class="k">{{ ui.infra }}</span>
+          <span class="chips">
+            @for (item of cs.infra; track item) {
+              <span>{{ item }}</span>
+            }
+          </span>
+        </p>
+      </div>
+
+      <figcaption id="diagram-caption" class="visually-hidden">{{ ui.diagramCaption }}</figcaption>
+    </figure>
+
+    <!-- Points clés -->
+    <h3 class="points-title" appReveal>{{ ui.points }}</h3>
+    <ul class="points">
+      @for (d of cs.points; track d.title; let i = $index) {
+        <li class="card" appReveal [revealDelay]="i * 80">
+          <span class="d-icon"><app-icon [name]="d.icon" /></span>
+          <h4>{{ d.title }}</h4>
+          <p [innerHTML]="d.text"></p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

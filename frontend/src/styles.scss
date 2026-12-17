@@ -1,1 +1,406 @@
-/* You can add global styles to this file, and also import other style files */
+/* =========================================================
+   Design system du portfolio
+   Bleu marine « plan d'ingénieur » + ambre « signal »
+   Les couleurs sont des variables CSS : le thème sombre
+   change seulement leurs valeurs.
+   ========================================================= */
+
+:root,
+[data-theme='light'] {
+  --bg: #f5f7fa;
+  --bg-alt: #eef2f7;
+  --surface: #ffffff;
+  --surface-2: #edf1f6;
+  --ink: #0f1f35;
+  --ink-soft: #2a3d57;
+  --muted: #56677d;
+  --line: #dbe2ea;
+  --line-strong: #c3cedb;
+  --field-line: #8193a8; // bordure des champs : contraste ≥ 3:1 (WCAG 1.4.11)
+  --accent: #925a05; // ambre foncé : contraste AA même sur les fonds teintés
+  --accent-bright: #e0a12f;
+  --accent-ink: #ffffff;
+  --accent-soft: #f7ecd9;
+  --ok: #187a4e;
+  --ok-soft: rgba(24, 122, 78, 0.14);
+  --danger: #b93a0b;
+  --mark-bg: #0f1f35; // pastilles foncées (logo MH, icônes de compétences)
+  --mark-ink: #f2b544;
+  --grid: rgba(15, 31, 53, 0.055);
+  --shadow-s: 0 1px 2px rgba(15, 31, 53, 0.05), 0 1px 3px rgba(15, 31, 53, 0.07);
+  --shadow-m: 0 18px 40px -22px rgba(15, 31, 53, 0.28), 0 2px 6px rgba(15, 31, 53, 0.04);
+  --shadow-l: 0 30px 60px -30px rgba(15, 31, 53, 0.4);
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --bg: #0b1626;
+  --bg-alt: #0e1b2e;
+  --surface: #112038;
+  --surface-2: #182a45;
+  --ink: #e8eef6;
+  --ink-soft: #c9d4e2;
+  --muted: #9cadc1;
+  --line: #22365a;
+  --line-strong: #2f4670;
+  --field-line: #5d76a0;
+  --accent: #f2b544;
+  --accent-bright: #f2b544;
+  --accent-ink: #0b1626;
+  --accent-soft: rgba(242, 181, 68, 0.13);
+  --ok: #45d195;
+  --ok-soft: rgba(69, 209, 149, 0.16);
+  --danger: #fb923c;
+  --mark-bg: #f2b544;
+  --mark-ink: #0b1626;
+  --grid: rgba(232, 238, 246, 0.045);
+  --shadow-s: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-m: 0 18px 40px -22px rgba(0, 0, 0, 0.7);
+  --shadow-l: 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+  color-scheme: dark;
+}
+
+:root {
+  --font-text: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'IBM Plex Sans Condensed', 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --container: 1160px;
+  --nav-h: 68px;
+  --radius-s: 6px;
+  --radius-m: 12px;
+  --radius-l: 18px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  // Le défilement (ancres, focus clavier) s'arrête sous la barre de navigation collante
+  scroll-padding-top: var(--nav-h);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  line-height: 1.15;
+  margin: 0;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+strong {
+  font-weight: 600;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Cibles de focus programmatique (titres de section, contenu principal) : pas de cadre */
+[tabindex='-1']:focus {
+  outline: none;
+}
+
+/* Mot insécable (noms à trait d'union : INP-ENSEEIHT, LLM-as-a-judge…) */
+.nw {
+  white-space: nowrap;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Mise en page commune ---------- */
+
+.container {
+  width: min(100% - 2.5rem, var(--container));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: clamp(4.5rem, 9vw, 7.5rem);
+
+  &.alt {
+    background: var(--bg-alt);
+    border-block: 1px solid var(--line);
+  }
+}
+
+.section-head {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 64ch;
+  margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+
+  h2 {
+    font-size: clamp(2rem, 4.2vw, 2.9rem);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .lead {
+    color: var(--muted);
+    font-size: 1.125rem;
+  }
+}
+
+/* Petit libellé « 01 — Profil » au-dessus des titres */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font: 500 0.78rem/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+
+  .num {
+    color: var(--muted);
+  }
+
+  &::after {
+    content: '';
+    width: 2.5rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.5;
+  }
+}
+
+/* ---------- Boutons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 2.9rem;
+  padding: 0.7rem 1.25rem;
+  border-radius: var(--radius-s);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font: 500 0.975rem var(--font-text);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s,
+    transform 0.2s var(--ease),
+    box-shadow 0.2s;
+
+  app-icon {
+    font-size: 1.1em;
+    transition: transform 0.2s var(--ease);
+  }
+
+  &:hover {
+    border-color: var(--ink);
+    transform: translateY(-1px);
+
+    app-icon.nudge {
+      transform: translateX(3px);
+    }
+  }
+
+  &.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--accent) 80%, transparent);
+
+    &:hover {
+      filter: brightness(1.07);
+    }
+  }
+
+  &.small {
+    min-height: 2.35rem;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* Lien texte avec flèche */
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--accent);
+  font-weight: 500;
+  text-decoration: none;
+
+  app-icon {
+    transition: transform 0.2s var(--ease);
+  }
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+
+    app-icon {
+      transform: translateX(3px);
+    }
+  }
+}
+
+/* Étiquettes de technologies */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  li {
+    font: 500 0.78rem/1.2 var(--font-mono);
+    padding: 0.35rem 0.6rem;
+    border-radius: var(--radius-s);
+    background: var(--surface-2);
+    color: var(--ink-soft);
+    border: 1px solid transparent;
+  }
+}
+
+/* Carte de base */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-s);
+}
+
+/* Libellé technique en petites capitales (police mono) */
+.overline {
+  font: 500 0.72rem var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Pastille blanche qui porte un logo : lisible dans les deux thèmes.
+   Chaque usage fixe la taille de la pastille et ses marges (--pad-x, --pad-y) ;
+   le logo est posé dedans en absolu, donc il ne peut jamais déborder. */
+.logo-tile {
+  --pad-x: 0.35rem;
+  --pad-y: 0.35rem;
+  position: relative;
+  display: block;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+
+  img {
+    position: absolute;
+    top: var(--pad-y);
+    left: var(--pad-x);
+    width: calc(100% - 2 * var(--pad-x));
+    height: calc(100% - 2 * var(--pad-y));
+    object-fit: contain;
+  }
+
+  /* Partenaire sans logo : son nom, centré */
+  > span {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+  }
+}
+
+/* ---------- Apparition au défilement (directive appReveal) ----------
+   Une animation (et non une transition) : elle ne se fait pas écraser
+   par les transitions de survol propres à chaque carte. */
+
+.reveal {
+  opacity: 0;
+
+  &.is-visible {
+    opacity: 1;
+    animation: reveal-in 0.7s var(--ease) var(--reveal-delay, 0ms) backwards;
+  }
+}
+
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

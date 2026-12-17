@@ -1,0 +1,108 @@
+@let t = i18n.t();
+@let photo = t.graduationPhoto;
+<section id="education" class="section" aria-labelledby="education-title">
+  <div class="container">
+    <div class="section-head" appReveal>
+      <span class="eyebrow"><span class="num">06</span> {{ t.ui.education.eyebrow }}</span>
+      <h2 id="education-title">{{ t.ui.education.title }}</h2>
+      <p class="lead">{{ t.ui.education.lead }}</p>
+    </div>
+
+    <div class="edu-grid">
+      <div class="main">
+        <ol class="schools">
+          @for (e of t.education; track e.school; let first = $first; let i = $index) {
+            <li class="card school" [class.current]="first" appReveal [revealDelay]="i * 80">
+              <div class="school-logos">
+                @for (logo of e.logos; track logo.src) {
+                  <span class="logo-tile">
+                    <img
+                      [src]="logo.src"
+                      alt=""
+                      [width]="logo.width"
+                      [height]="logo.height"
+                      loading="lazy"
+                    />
+                  </span>
+                }
+              </div>
+              <div>
+                <p class="period">{{ e.period }}</p>
+                <h3>{{ e.school }}</h3>
+                <p class="degree">{{ e.degree }}</p>
+                <p class="place"><app-icon name="map-pin" /> {{ e.place }}</p>
+                @if (e.links) {
+                  <p class="links">
+                    @for (l of e.links; track l.url) {
+                      <a [href]="l.url" target="_blank" rel="noopener">
+                        {{ l.label }}
+                        <app-icon name="arrow-up-right" />
+                        <span class="visually-hidden">{{ t.ui.newTab }}</span>
+                      </a>
+                    }
+                  </p>
+                }
+              </div>
+            </li>
+          }
+        </ol>
+
+        <div class="extras">
+          <section class="card extra" aria-labelledby="languages-title" appReveal>
+            <h3 id="languages-title"><app-icon name="globe" /> {{ t.ui.education.languages }}</h3>
+            <ul class="langs">
+              @for (l of t.languages; track l.name) {
+                <li>
+                  <span class="lang">{{ l.name }}</span>
+                  <span class="lvl">{{ l.level }}</span>
+                  <span class="detail">{{ l.detail }}</span>
+                </li>
+              }
+            </ul>
+          </section>
+
+          <section
+            class="card extra"
+            aria-labelledby="associations-title"
+            appReveal
+            [revealDelay]="80"
+          >
+            <h3 id="associations-title">
+              <app-icon name="users" /> {{ t.ui.education.associations }}
+            </h3>
+            <ul class="assoc">
+              @for (a of t.associations; track $index) {
+                <li>
+                  <span class="years">{{ a.period }}</span>
+                  <span
+                    ><strong>{{ a.role }}</strong
+                    >, {{ a.org }}</span
+                  >
+                </li>
+              }
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <figure class="photo" appReveal [revealDelay]="120">
+        <div class="frame">
+          <img
+            [src]="photo.base + '-680.webp'"
+            [srcset]="photo.base + '-420.webp 420w, ' + photo.base + '-680.webp 680w'"
+            sizes="(max-width: 960px) min(calc(100vw - 2.5rem), 320px), 360px"
+            [width]="photo.width"
+            [height]="photo.height"
+            [alt]="photo.alt"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <figcaption>
+          <app-icon name="graduation" />
+          {{ photo.caption }}
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>

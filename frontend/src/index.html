@@ -1,13 +1,90 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <title>Frontend</title>
-  <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
-</head>
-<body>
-  <app-root></app-root>
-</body>
+<html lang="fr" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <title>Malek Hassouna | Ingénieur IA générative et IA agentique</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Malek Hassouna, ingénieur IA générative, IA agentique et data science à Toulouse : systèmes multi-agents LLM, RAG, mise en production. Disponible en CDI."
+    />
+    <meta name="author" content="Malek Hassouna" />
+    <meta name="theme-color" content="#f5f7fa" />
+
+    <!-- Aperçu lors d'un partage (LinkedIn, messageries…) -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="Malek Hassouna" />
+    <meta property="og:title" content="Malek Hassouna | Ingénieur IA générative et IA agentique" />
+    <meta
+      property="og:description"
+      content="Systèmes multi-agents à base de LLM, de l’architecture RAG jusqu’à la mise en production. Disponible immédiatement pour un CDI."
+    />
+    <meta property="profile:first_name" content="Malek" />
+    <meta property="profile:last_name" content="Hassouna" />
+    <meta name="twitter:card" content="summary" />
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+    <!-- Données structurées pour les moteurs de recherche -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Malek Hassouna",
+        "jobTitle": "Ingénieur IA générative et IA agentique",
+        "description": "Ingénieur IA générative, IA agentique, machine learning et data science : systèmes multi-agents à base de LLM, de l’architecture RAG jusqu’à la mise en production.",
+        "email": "mailto:malekhassouna30@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Toulouse",
+          "addressCountry": "FR"
+        },
+        "alumniOf": [
+          { "@type": "CollegeOrUniversity", "name": "Toulouse INP-ENSEEIHT" },
+          { "@type": "CollegeOrUniversity", "name": "École Nationale d’Ingénieurs de Tunis (ENIT)" }
+        ],
+        "knowsAbout": [
+          "IA générative",
+          "IA agentique",
+          "LLM",
+          "RAG",
+          "Systèmes multi-agents",
+          "Machine learning",
+          "Data science",
+          "MLOps"
+        ],
+        "knowsLanguage": ["fr", "en", "ar", "de"],
+        "sameAs": [
+          "https://www.linkedin.com/in/malek-hassouna-7a3713247/",
+          "https://github.com/MalekHassouna"
+        ]
+      }
+    </script>
+
+    <!-- Applique le thème avant l'affichage pour éviter un flash blanc en mode sombre -->
+    <script>
+      try {
+        var saved = localStorage.getItem('theme');
+        var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved === 'light' || saved === 'dark' ? saved : dark ? 'dark' : 'light';
+        document.documentElement.dataset.theme = theme;
+        document
+          .querySelector('meta[name="theme-color"]')
+          .setAttribute('content', theme === 'dark' ? '#0b1626' : '#f5f7fa');
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <app-root></app-root>
+    <noscript>
+      <p style="padding: 2rem; font-family: sans-serif">
+        Ce site nécessite JavaScript. Vous pouvez aussi
+        <a href="documents/Malek_Hassouna_CV_FR.pdf">télécharger le CV de Malek Hassouna (PDF)</a>.
+      </p>
+    </noscript>
+  </body>
 </html>

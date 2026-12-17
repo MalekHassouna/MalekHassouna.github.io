@@ -1,0 +1,81 @@
+.skills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 1.6rem;
+  transition: border-color 0.25s;
+
+  &:hover {
+    border-color: var(--line-strong);
+  }
+
+  /* Groupe principal (IA générative) : plus large et mis en avant */
+  &.main {
+    grid-column: span 2;
+    border-top: 3px solid var(--accent);
+
+    .tags li {
+      font-size: 0.85rem;
+      padding: 0.42rem 0.7rem;
+      background: var(--accent-soft);
+      color: var(--ink);
+    }
+  }
+}
+
+.g-head {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+
+  h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+}
+
+.g-icon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 10px;
+  background: var(--mark-bg);
+  color: var(--mark-ink);
+  font-size: 1.2rem;
+}
+
+.line {
+  display: grid;
+  gap: 0.5rem;
+}
+
+@media (max-width: 960px) {
+  .skills {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .skills {
+    grid-template-columns: 1fr;
+  }
+
+  .group.main {
+    grid-column: auto;
+
+    .tags li {
+      font-size: 0.78rem;
+      padding: 0.32rem 0.55rem;
+    }
+  }
+}

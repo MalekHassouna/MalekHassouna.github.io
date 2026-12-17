@@ -1,0 +1,88 @@
+@let t = i18n.t();
+<section id="projects" class="section" aria-labelledby="projects-title">
+  <div class="container">
+    <div class="section-head" appReveal>
+      <span class="eyebrow"><span class="num">04</span> {{ t.ui.projects.eyebrow }}</span>
+      <h2 id="projects-title">{{ t.ui.projects.title }}</h2>
+      <p class="lead">{{ t.ui.projects.lead }}</p>
+    </div>
+
+    @if (featured(); as p) {
+      <article class="featured card" appReveal>
+        <div class="f-text">
+          <p class="domain"><app-icon [name]="p.icon" /> {{ p.domain }}</p>
+          <h3>{{ p.title }}</h3>
+          <p class="meta">{{ p.year }}</p>
+          <p class="summary" [innerHTML]="p.summary"></p>
+          <ul class="tags" [attr.aria-label]="t.ui.experience.tech">
+            @for (tech of p.stack; track tech) {
+              <li>{{ tech }}</li>
+            }
+          </ul>
+        </div>
+
+        <div class="f-side">
+          @if (p.steps) {
+            <ol class="steps" [attr.aria-label]="t.ui.projects.steps">
+              @for (s of p.steps; track s.title; let i = $index) {
+                <li>
+                  <span class="n" aria-hidden="true">{{ i + 1 }}</span>
+                  <div>
+                    <strong>{{ s.title }}</strong>
+                    @if (s.detail) {
+                      <span>{{ s.detail }}</span>
+                    }
+                  </div>
+                </li>
+              }
+            </ol>
+          }
+          <div class="partners">
+            <p class="overline">{{ t.ui.projects.partners }}</p>
+            <ul>
+              @for (partner of p.partners; track partner.name) {
+                <li class="logo-tile">
+                  @if (partner.logo; as logo) {
+                    <img
+                      [src]="logo.src"
+                      [alt]="partner.name"
+                      [width]="logo.width"
+                      [height]="logo.height"
+                      loading="lazy"
+                    />
+                  } @else {
+                    <span>{{ partner.name }}</span>
+                  }
+                </li>
+              }
+            </ul>
+          </div>
+        </div>
+      </article>
+    }
+
+    <ul class="grid">
+      @for (p of others(); track p.title; let i = $index) {
+        <li class="project card" appReveal [revealDelay]="i * 90">
+          <div class="p-head">
+            <span class="p-icon"><app-icon [name]="p.icon" /></span>
+            <span class="year">{{ p.year }}</span>
+          </div>
+          <p class="domain">{{ p.domain }}</p>
+          <h3>{{ p.title }}</h3>
+          <p class="meta">
+            @for (partner of p.partners; track partner.name; let last = $last) {
+              {{ partner.name }}{{ last ? '' : ' & ' }}
+            }
+          </p>
+          <p class="summary" [innerHTML]="p.summary"></p>
+          <ul class="tags" [attr.aria-label]="t.ui.experience.tech">
+            @for (tech of p.stack; track tech) {
+              <li>{{ tech }}</li>
+            }
+          </ul>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

@@ -1,10 +1,59 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { ViewportScroller } from '@angular/common';
+import {
+  ApplicationConfig,
+  inject,
+  provideAppInitializer,
+  provideBrowserGlobalErrorListeners,
+} from '@angular/core';
+import {
+  NavigationEnd,
+  provideRouter,
+  Router,
+  Scroll,
+  withInMemoryScrolling,
+} from '@angular/router';
 import { routes } from './app.routes';
+import { I18n } from './i18n/i18n';
+import { goToSection, navHeight } from './shared/scroll';
+
+/**
+ * Défilement et focus après chaque navigation :
+ * - le défilement vers une ancre s'arrête sous la barre collante ;
+ * - une fois les polices chargées, la position est réalignée (la mise en page peut bouger)
+ *   et le focus clavier est placé sur la section atteinte ;
+ * - sur un changement de page sans ancre, le focus revient au contenu principal.
+ */
+function setUpNavigation(): void {
+  const scroller = inject(ViewportScroller);
+  const router = inject(Router);
+  inject(I18n); // la langue suit l'URL dès le démarrage
+
+  scroller.setOffset(() => [0, navHeight()]);
+
+  let firstNavigation = true;
+  router.events.subscribe((e) => {
+    if (e instanceof Scroll && e.anchor) {
+      const anchor = e.anchor;
+      const fontsReady = document.fonts?.ready ?? Promise.resolve();
+      fontsReady.then(() => requestAnimationFrame(() => goToSection(anchor)));
+    }
+    if (e instanceof NavigationEnd) {
+      const hasFragment = e.urlAfterRedirects.includes('#');
+      if (!firstNavigation && !hasFragment) {
+        document.getElementById('contenu')?.focus({ preventScroll: true });
+      }
+      firstNavigation = false;
+    }
+  });
+}
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes)
-  ]
+    provideRouter(
+      routes,
+      withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' }),
+    ),
+    provideAppInitializer(setUpNavigation),
+  ],
 };
