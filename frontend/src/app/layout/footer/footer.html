@@ -62,7 +62,10 @@
 
     <div class="bottom">
       <p>© {{ year }} {{ p.name }}. {{ t.ui.footer.rights }}</p>
-      <p>{{ t.ui.footer.builtWith }}</p>
+      <p>
+        {{ t.ui.footer.builtWith }}
+        <a [routerLink]="i18n.legalPage()">{{ t.ui.footer.legal }}</a>
+      </p>
     </div>
   </div>
 </footer>

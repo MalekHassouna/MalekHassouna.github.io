@@ -30,11 +30,11 @@
       }
     </div>
 
-    @if (desktop()) {
+    @if (desktop() === true) {
       <div class="viewer card">
         <iframe [src]="pdfUrl()" [title]="ui.iframeTitle"></iframe>
       </div>
-    } @else {
+    } @else if (desktop() === false) {
       <!-- Mobile : le CV s'ouvre dans la visionneuse de l'appareil -->
       <div class="mobile-card card">
         <span class="m-icon"><app-icon name="file" /></span>

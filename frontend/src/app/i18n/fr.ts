@@ -15,6 +15,8 @@ const FR_RAW: Content = {
   meta: {
     homeTitle: 'Malek Hassouna | Ingénieur IA générative et IA agentique',
     cvTitle: 'CV de Malek Hassouna | Ingénieur IA générative',
+    legalTitle: 'Mentions légales | Malek Hassouna',
+    notFoundTitle: 'Page introuvable | Malek Hassouna',
     description:
       'Malek Hassouna, ingénieur IA générative, IA agentique et data science à Toulouse : systèmes multi-agents LLM, RAG, mise en production. Disponible en CDI.',
     ogLocale: 'fr_FR',
@@ -350,6 +352,37 @@ const FR_RAW: Content = {
     { period: '2022 – 2025', role: 'Membre senior', org: 'G2FOSS' },
   ],
 
+  legal: {
+    title: 'Mentions légales',
+    updated: 'Dernière mise à jour : décembre 2026',
+    sections: [
+      {
+        title: 'Éditeur du site',
+        paragraphs: [
+          'Ce site est le portfolio personnel de <strong>Malek Hassouna</strong>, particulier, domicilié à Toulouse (France), qui en est aussi le directeur de la publication.',
+          'Contact : <strong>malekhassouna30@gmail.com</strong>',
+        ],
+      },
+      { title: 'Hébergement', paragraphs: ['{hosting}'] },
+      {
+        title: 'Propriété intellectuelle',
+        paragraphs: [
+          'Les textes, les photographies et le CV publiés sur ce site appartiennent à Malek Hassouna. Toute reproduction sans autorisation est interdite.',
+          'Les logos des entreprises, des écoles et des partenaires restent la propriété de leurs titulaires respectifs ; ils servent uniquement à identifier les organisations citées dans le parcours.',
+        ],
+      },
+      {
+        title: 'Données personnelles et cookies',
+        paragraphs: [
+          'Ce site ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience ni de publicité.',
+          'Le choix du thème clair ou sombre est enregistré uniquement dans votre navigateur (stockage local) ; il n’est jamais transmis.',
+          'Les informations envoyées par le formulaire de contact servent uniquement à répondre à votre message et ne sont jamais cédées à des tiers.',
+          'Conformément au RGPD, vous pouvez demander l’accès, la rectification ou la suppression de vos données en écrivant à l’adresse ci-dessus, et adresser une réclamation à la CNIL (cnil.fr).',
+        ],
+      },
+    ],
+  },
+
   ui: {
     skipLink: 'Aller au contenu',
     newTab: '(nouvel onglet)',
@@ -455,6 +488,19 @@ const FR_RAW: Content = {
       cvDownload: 'Télécharger le PDF',
       rights: 'Tous droits réservés.',
       builtWith: 'Conçu et développé avec Angular.',
+      legal: 'Mentions légales',
+    },
+    legal: {
+      eyebrow: 'Informations légales',
+      hostingPending:
+        'Les coordonnées de l’hébergeur seront indiquées lors de la mise en ligne du site.',
+    },
+    notFound: {
+      eyebrow: 'Erreur 404',
+      title: 'Cette page est introuvable',
+      text: 'L’adresse est peut-être incorrecte, ou la page a été déplacée. Vous pouvez revenir à l’accueil ou consulter directement mon CV.',
+      home: 'Revenir à l’accueil',
+      cv: 'Voir mon CV',
     },
     cv: {
       back: 'Retour au portfolio',

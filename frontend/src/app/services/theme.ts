@@ -1,4 +1,5 @@
-import { Service, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { inject, PLATFORM_ID, Service, signal } from '@angular/core';
 
 export type ThemeMode = 'light' | 'dark';
 
@@ -10,6 +11,8 @@ export type ThemeMode = 'light' | 'dark';
  */
 @Service()
 export class Theme {
+  /** Faux pendant le pré-rendu des pages au build : pas de stockage ni de préférences système */
+  private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
   readonly mode = signal<ThemeMode>(this.initialMode());
 
   constructor() {
@@ -23,6 +26,7 @@ export class Theme {
   set(mode: ThemeMode): void {
     this.mode.set(mode);
     this.apply(mode);
+    if (!this.browser) return;
     try {
       localStorage.setItem('theme', mode);
     } catch {
@@ -31,6 +35,7 @@ export class Theme {
   }
 
   private initialMode(): ThemeMode {
+    if (!this.browser) return 'light';
     try {
       const saved = localStorage.getItem('theme');
       if (saved === 'light' || saved === 'dark') return saved;
@@ -41,6 +46,7 @@ export class Theme {
   }
 
   private apply(mode: ThemeMode): void {
+    if (!this.browser) return;
     document.documentElement.dataset['theme'] = mode;
     // Couleur de la barre du navigateur sur mobile
     document
