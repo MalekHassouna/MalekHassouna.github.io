@@ -1,0 +1,94 @@
+@let t = i18n.t();
+<header class="nav" [class.scrolled]="scrolled() || menuOpen()">
+  <div class="container nav-inner">
+    <a
+      class="brand"
+      [routerLink]="i18n.home()"
+      (click)="closeMenu()"
+      [attr.aria-label]="t.ui.nav.homeLabel"
+    >
+      <span class="brand-mark" aria-hidden="true">{{ t.profile.initials }}</span>
+      <span class="brand-text">
+        <span class="brand-name">{{ t.profile.name }}</span>
+        <span class="brand-role">{{ t.ui.nav.tagline }}</span>
+      </span>
+    </a>
+
+    <!-- Dans le DOM, les boutons viennent avant le menu : au clavier, Tab passe du bouton menu aux liens -->
+    <div class="actions">
+      <div class="lang" role="group" [attr.aria-label]="t.ui.nav.langGroup">
+        @for (l of langs; track l) {
+          <a
+            [routerLink]="i18n.pathIn(l)"
+            [fragment]="spy.active() || undefined"
+            [class.active]="i18n.lang() === l"
+            [attr.aria-current]="i18n.lang() === l ? 'true' : null"
+            [attr.lang]="l"
+            [attr.hreflang]="l"
+            [attr.aria-label]="t.ui.nav.langNames[l]"
+            (click)="closeMenu()"
+            >{{ l.toUpperCase() }}</a
+          >
+        }
+      </div>
+
+      <button
+        type="button"
+        class="icon-btn"
+        (click)="theme.toggle()"
+        [attr.aria-label]="theme.mode() === 'dark' ? t.ui.nav.toLight : t.ui.nav.toDark"
+        [attr.title]="theme.mode() === 'dark' ? t.ui.nav.toLight : t.ui.nav.toDark"
+      >
+        <app-icon [name]="theme.mode() === 'dark' ? 'sun' : 'moon'" />
+      </button>
+
+      <button
+        #burger
+        type="button"
+        class="icon-btn burger"
+        (click)="toggleMenu()"
+        [attr.aria-expanded]="menuOpen()"
+        aria-controls="menu-principal"
+        [attr.aria-label]="menuOpen() ? t.ui.nav.closeMenu : t.ui.nav.openMenu"
+      >
+        <app-icon [name]="menuOpen() ? 'close' : 'menu'" />
+      </button>
+    </div>
+
+    <nav
+      id="menu-principal"
+      class="links"
+      [class.open]="menuOpen()"
+      [attr.aria-label]="t.ui.nav.menuLabel"
+    >
+      <ul>
+        @for (link of t.sections; track link.id) {
+          <li>
+            <a
+              [routerLink]="i18n.home()"
+              [fragment]="link.id"
+              (click)="goTo(link.id)"
+              [class.active]="spy.active() === link.id"
+              [attr.aria-current]="spy.active() === link.id ? 'location' : null"
+              >{{ link.label }}</a
+            >
+          </li>
+        }
+      </ul>
+      <a
+        class="btn primary small cv-btn"
+        [routerLink]="i18n.cvPage()"
+        routerLinkActive="current"
+        ariaCurrentWhenActive="page"
+        (click)="closeMenu()"
+      >
+        <app-icon name="file" />
+        {{ t.ui.nav.cv }}
+      </a>
+    </nav>
+  </div>
+</header>
+
+@if (menuOpen()) {
+  <div class="backdrop" (click)="closeMenu()" aria-hidden="true"></div>
+}

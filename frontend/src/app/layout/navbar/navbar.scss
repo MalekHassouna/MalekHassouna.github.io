@@ -1,0 +1,302 @@
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--nav-h);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: saturate(1.4) blur(12px);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom: 1px solid transparent;
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s,
+    background-color 0.25s;
+
+  &.scrolled {
+    border-bottom-color: var(--line);
+    box-shadow: 0 6px 24px -18px rgba(15, 31, 53, 0.35);
+  }
+}
+
+.nav-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+/* ---------- Marque ---------- */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  flex: none;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9px;
+  background: var(--mark-bg);
+  color: var(--mark-ink);
+  font: 700 0.92rem var(--font-display);
+  letter-spacing: 0.03em;
+}
+
+.brand-text {
+  display: grid;
+  line-height: 1.15;
+}
+
+.brand-name {
+  font: 600 1.02rem var(--font-display);
+}
+
+.brand-role {
+  font: 400 0.7rem var(--font-mono);
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Liens ---------- */
+
+.links {
+  order: 2;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-left: auto;
+
+  ul {
+    display: flex;
+    gap: 0.1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  ul a {
+    position: relative;
+    display: block;
+    padding: 0.45rem 0.6rem;
+    border-radius: var(--radius-s);
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+      color 0.2s,
+      background-color 0.2s;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0.6rem;
+      right: 0.6rem;
+      bottom: 0.15rem;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transition: transform 0.25s var(--ease);
+    }
+
+    &:hover {
+      color: var(--ink);
+      background: var(--surface-2);
+    }
+
+    &.active {
+      color: var(--ink);
+
+      &::after {
+        transform: scaleX(1);
+      }
+    }
+  }
+}
+
+/* Page CV affichée : soulignement contrasté (le focus clavier garde son propre cadre) */
+.cv-btn.current {
+  box-shadow: 0 3px 0 0 var(--ink);
+}
+
+/* ---------- Langue et boutons icônes ---------- */
+
+.actions {
+  order: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.lang {
+  display: flex;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+
+  a {
+    display: grid;
+    place-items: center;
+    min-width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 4px;
+    color: var(--muted);
+    font: 600 0.74rem var(--font-mono);
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+
+    &:hover {
+      color: var(--ink);
+    }
+
+    &.active {
+      background: var(--mark-bg);
+      color: var(--mark-ink);
+    }
+  }
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1.15rem;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+
+  &:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+}
+
+.burger {
+  display: none;
+}
+
+/* Voile sous le menu mobile ouvert (hors de l'en-tête : son backdrop-filter piégerait position: fixed) */
+.backdrop {
+  position: fixed;
+  inset: var(--nav-h) 0 0;
+  z-index: 45;
+  background: rgba(11, 22, 38, 0.45);
+  animation: fade-in 0.2s ease;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- Tablette et mobile : menu déroulant ---------- */
+
+@media (max-width: 1180px) {
+  .actions {
+    margin-left: auto;
+  }
+
+  .burger {
+    display: grid;
+  }
+
+  .links {
+    position: absolute;
+    top: var(--nav-h);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    margin: 0;
+    padding: 0.75rem 1.25rem 1.5rem;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    box-shadow: var(--shadow-l);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition:
+      opacity 0.2s,
+      transform 0.2s var(--ease),
+      visibility 0.2s;
+
+    &.open {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+    }
+
+    ul {
+      flex-direction: column;
+      gap: 0;
+    }
+
+    ul a {
+      padding: 0.85rem 0.25rem;
+      border-bottom: 1px solid var(--line);
+      border-radius: 0;
+      font-size: 1.05rem;
+
+      &::after {
+        display: none;
+      }
+
+      &:hover {
+        background: none;
+      }
+
+      &.active {
+        color: var(--accent);
+      }
+    }
+
+    .cv-btn {
+      align-self: stretch;
+      min-height: 2.9rem;
+      font-size: 1rem;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-role {
+    display: none;
+  }
+
+  .nav-inner {
+    gap: 0.75rem;
+  }
+
+  .actions {
+    gap: 0.3rem;
+  }
+
+  .lang a {
+    min-width: 1.9rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .brand-name {
+    display: none;
+  }
+}

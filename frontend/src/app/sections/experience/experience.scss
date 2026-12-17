@@ -1,0 +1,195 @@
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 1.75rem;
+  margin: 0;
+  padding: 0 0 0 2.5rem;
+  list-style: none;
+
+  /* Ligne verticale de la frise */
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0.6rem;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 2px;
+    background: linear-gradient(var(--accent) 0%, var(--line-strong) 35%, var(--line) 100%);
+  }
+
+  > li {
+    position: relative;
+  }
+}
+
+.marker {
+  position: absolute;
+  left: -2.5rem;
+  top: 1.85rem;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 50%;
+  border: 2px solid var(--line-strong);
+  background: var(--bg);
+
+  .current & {
+    border-color: var(--accent);
+    background: var(--accent);
+    box-shadow: 0 0 0 5px var(--accent-soft);
+  }
+}
+
+.xp {
+  padding: clamp(1.4rem, 3vw, 2rem);
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s;
+
+  &:hover {
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow-m);
+  }
+
+  .current & {
+    border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
+  }
+}
+
+header {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.5rem 1rem;
+  align-items: start;
+}
+
+.company-logo {
+  --pad-x: 0.45rem;
+  --pad-y: 0.45rem;
+  width: 4rem;
+  height: 4rem;
+
+  .current & {
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  }
+}
+
+.title {
+  h3 {
+    font-size: clamp(1.15rem, 2vw, 1.35rem);
+    font-weight: 600;
+  }
+
+  .company {
+    margin-top: 0.2rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+}
+
+.when {
+  display: grid;
+  justify-items: end;
+  gap: 0.35rem;
+  text-align: right;
+
+  .period {
+    font: 500 0.8rem var(--font-mono);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .duration {
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font: 600 0.72rem var(--font-mono);
+    white-space: nowrap;
+  }
+}
+
+.context {
+  margin-top: 1.1rem;
+  padding-left: 0.9rem;
+  border-left: 2px solid var(--accent);
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.highlights {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1.1rem 0 1.4rem;
+  padding: 0;
+  list-style: none;
+
+  li {
+    position: relative;
+    padding-left: 1.4rem;
+    color: var(--ink-soft);
+    font-size: 1rem;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0.15rem;
+      top: 0.62em;
+      width: 0.45rem;
+      height: 0.45rem;
+      border-radius: 2px;
+      background: var(--accent);
+      transform: rotate(45deg);
+    }
+
+    ::ng-deep strong {
+      color: var(--ink);
+    }
+  }
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px dashed var(--line);
+
+  .tags {
+    flex: 1 1 26rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .timeline {
+    padding-left: 1.75rem;
+
+    &::before {
+      left: 0.35rem;
+    }
+  }
+
+  .marker {
+    left: -1.75rem;
+    width: 0.95rem;
+    height: 0.95rem;
+  }
+
+  header {
+    grid-template-columns: auto 1fr;
+  }
+
+  .company-logo {
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+
+  .when {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.75rem;
+  }
+}

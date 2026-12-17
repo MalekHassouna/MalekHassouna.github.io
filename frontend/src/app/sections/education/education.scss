@@ -1,0 +1,248 @@
+.edu-grid {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  align-items: start;
+}
+
+.main {
+  display: grid;
+  gap: 1.5rem;
+}
+
+/* ---------- Écoles ---------- */
+
+.schools {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.school {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 1.4rem;
+  padding: 1.4rem 1.5rem;
+
+  /* Liseré intérieur : la carte garde la même largeur que les autres */
+  &.current {
+    box-shadow:
+      inset 3px 0 0 var(--accent),
+      var(--shadow-s);
+  }
+
+  h3 {
+    margin-top: 0.2rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+}
+
+.school-logos {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+
+  .logo-tile {
+    --pad-x: 0.7rem;
+    --pad-y: 0.55rem;
+    width: 100%;
+    height: 4.25rem;
+  }
+}
+
+.period {
+  font: 600 0.82rem var(--font-mono);
+  color: var(--accent);
+}
+
+.degree {
+  margin-top: 0.3rem;
+  color: var(--ink-soft);
+}
+
+.place {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-top: 0.6rem;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--accent);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+}
+
+/* ---------- Langues et vie associative ---------- */
+
+.extras {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.extra {
+  padding: 1.4rem 1.5rem;
+
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+
+    app-icon {
+      color: var(--accent);
+    }
+  }
+
+  ul {
+    margin: 0.9rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    padding: 0.6rem 0;
+    border-top: 1px solid var(--line);
+    font-size: 0.93rem;
+  }
+}
+
+.langs li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 0.75rem;
+  align-items: center;
+
+  .lang {
+    font-weight: 600;
+  }
+
+  .lvl {
+    padding: 0.12rem 0.5rem;
+    border-radius: var(--radius-s);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font: 600 0.75rem var(--font-mono);
+  }
+
+  .detail {
+    grid-column: 1 / -1;
+    font-size: 0.83rem;
+    color: var(--muted);
+  }
+}
+
+.assoc li {
+  display: grid;
+  gap: 0.1rem;
+
+  .years {
+    font: 500 0.75rem var(--font-mono);
+    color: var(--muted);
+  }
+}
+
+/* ---------- Photo de remise des diplômes ---------- */
+
+.photo {
+  position: sticky;
+  top: calc(var(--nav-h) + 1.5rem);
+  margin: 0;
+
+  .frame {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    background: var(--surface-2);
+    box-shadow: var(--shadow-l);
+    outline: 1px solid var(--line);
+    outline-offset: -1px;
+
+    /* Liseré ambré en bas */
+    &::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0;
+      height: 4px;
+      background: var(--accent);
+    }
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  figcaption {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.9rem;
+    font-size: 0.88rem;
+    color: var(--muted);
+
+    app-icon {
+      color: var(--accent);
+      font-size: 1.05rem;
+    }
+  }
+}
+
+@media (max-width: 960px) {
+  .edu-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* La photo passe après les diplômes : l'information d'abord */
+  .photo {
+    position: static;
+    width: min(100%, 320px);
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .extras {
+    grid-template-columns: 1fr;
+  }
+
+  .school {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  .school-logos {
+    display: flex;
+    gap: 0.5rem;
+
+    .logo-tile {
+      width: 7.5rem;
+      height: 3.5rem;
+    }
+  }
+}

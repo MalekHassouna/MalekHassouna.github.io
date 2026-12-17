@@ -1,0 +1,62 @@
+@let t = i18n.t();
+@let ui = t.ui.cv;
+@let cv = t.profile.cv;
+<section class="cv" aria-labelledby="cv-title">
+  <div class="container">
+    <a class="back link-arrow" [routerLink]="i18n.home()">
+      <app-icon name="arrow-right" class="flip" />
+      {{ ui.back }}
+    </a>
+
+    <div class="head">
+      <div>
+        <span class="eyebrow">{{ ui.eyebrow }}</span>
+        <h1 id="cv-title">{{ ui.title }}</h1>
+        <p>{{ ui.subtitle }}</p>
+      </div>
+      @if (desktop()) {
+        <div class="actions">
+          <a class="btn primary" [href]="cv.file" download>
+            <app-icon name="download" />
+            {{ ui.download }}
+            <span class="size">PDF · {{ cv.size }}</span>
+          </a>
+          <a class="btn" [href]="cv.file" target="_blank" rel="noopener">
+            <app-icon name="arrow-up-right" />
+            {{ ui.openTab }}
+            <span class="visually-hidden">{{ ui.pdfNewTab }}</span>
+          </a>
+        </div>
+      }
+    </div>
+
+    @if (ui.notice) {
+      <p class="notice"><app-icon name="globe" /> {{ ui.notice }}</p>
+    }
+
+    @if (desktop()) {
+      <div class="viewer card">
+        <iframe [src]="pdfUrl()" [title]="ui.iframeTitle"></iframe>
+      </div>
+    } @else {
+      <!-- Mobile : le CV s'ouvre dans la visionneuse de l'appareil -->
+      <div class="mobile-card card">
+        <span class="m-icon"><app-icon name="file" /></span>
+        <h2>{{ ui.mobileTitle }}</h2>
+        <p>{{ ui.mobileText }}</p>
+        <div class="m-actions">
+          <a class="btn primary" [href]="cv.file" target="_blank" rel="noopener">
+            <app-icon name="arrow-up-right" />
+            {{ ui.open }}
+            <span class="visually-hidden">{{ ui.pdfNewTab }}</span>
+          </a>
+          <a class="btn" [href]="cv.file" download>
+            <app-icon name="download" />
+            {{ ui.downloadShort }}
+            <span class="size">PDF · {{ cv.size }}</span>
+          </a>
+        </div>
+      </div>
+    }
+  </div>
+</section>

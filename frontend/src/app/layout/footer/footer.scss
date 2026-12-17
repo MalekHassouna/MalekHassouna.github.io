@@ -1,0 +1,136 @@
+/* Pied de page sombre dans les deux thèmes */
+.footer {
+  --f-bg: #0b1626;
+  --f-ink: #e8eef6;
+  --f-muted: #9cadc1;
+  --f-line: #1e3050;
+
+  background: var(--f-bg);
+  color: var(--f-muted);
+  font-size: 0.93rem;
+
+  :host-context([data-theme='dark']) & {
+    --f-bg: #07101d;
+  }
+}
+
+.top {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 0.8fr;
+  gap: 2.5rem;
+  padding-block: clamp(3rem, 6vw, 4rem) 2.5rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--f-ink);
+  font: 600 1.1rem var(--font-display);
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9px;
+  border: 1px solid #f2b544;
+  color: #f2b544;
+  font: 700 0.92rem var(--font-display);
+}
+
+.about p {
+  margin-top: 1rem;
+  max-width: 38ch;
+  line-height: 1.55;
+}
+
+.socials {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: grid;
+    place-items: center;
+    width: 2.3rem;
+    height: 2.3rem;
+    border: 1px solid var(--f-line);
+    border-radius: var(--radius-s);
+    color: var(--f-ink);
+    transition:
+      border-color 0.2s,
+      color 0.2s;
+
+    &:hover {
+      border-color: #f2b544;
+      color: #f2b544;
+    }
+  }
+}
+
+.col-title {
+  margin-bottom: 0.9rem;
+  font: 500 0.72rem var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f2b544;
+}
+
+.nav-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    text-decoration: none;
+    transition: color 0.2s;
+
+    &:hover {
+      color: var(--f-ink);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+}
+
+nav .nav-list {
+  grid-template-columns: 1fr 1fr;
+  column-gap: 1.5rem;
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--f-line);
+  font-size: 0.85rem;
+}
+
+:focus-visible {
+  outline-color: #f2b544;
+}
+
+@media (max-width: 760px) {
+  .top {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .about {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .top {
+    grid-template-columns: 1fr;
+  }
+}

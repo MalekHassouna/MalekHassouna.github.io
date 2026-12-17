@@ -1,0 +1,68 @@
+@let t = i18n.t();
+@let p = t.profile;
+<footer class="footer">
+  <div class="container">
+    <div class="top">
+      <div class="about">
+        <a class="brand" [routerLink]="i18n.home()" [attr.aria-label]="t.ui.nav.homeLabel">
+          <span class="brand-mark" aria-hidden="true">{{ p.initials }}</span>
+          <span>{{ p.name }}</span>
+        </a>
+        <p>{{ t.ui.footer.tagline }}</p>
+        <ul class="socials">
+          <li>
+            <a
+              [href]="p.linkedin"
+              target="_blank"
+              rel="noopener"
+              [attr.aria-label]="'LinkedIn ' + t.ui.newTab"
+              ><app-icon name="linkedin"
+            /></a>
+          </li>
+          <li>
+            <a
+              [href]="p.github"
+              target="_blank"
+              rel="noopener"
+              [attr.aria-label]="'GitHub ' + t.ui.newTab"
+              ><app-icon name="github"
+            /></a>
+          </li>
+          <li>
+            <a [href]="'mailto:' + p.email" [attr.aria-label]="t.ui.hero.emailMe"
+              ><app-icon name="mail"
+            /></a>
+          </li>
+        </ul>
+      </div>
+
+      <nav [attr.aria-label]="t.ui.footer.siteMap">
+        <p class="col-title">{{ t.ui.footer.navigation }}</p>
+        <ul class="nav-list">
+          @for (s of t.sections; track s.id) {
+            <li>
+              <a [routerLink]="i18n.home()" [fragment]="s.id" (click)="goTo(s.id)">{{ s.label }}</a>
+            </li>
+          }
+        </ul>
+      </nav>
+
+      <div>
+        <p class="col-title">{{ t.ui.footer.cv }}</p>
+        <ul class="nav-list">
+          <li>
+            <a [routerLink]="i18n.cvPage()">{{ t.ui.footer.cvOnline }}</a>
+          </li>
+          <li>
+            <a [href]="p.cv.file" download>{{ t.ui.footer.cvDownload }}</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <p>© {{ year }} {{ p.name }}. {{ t.ui.footer.rights }}</p>
+      <p>{{ t.ui.footer.builtWith }}</p>
+    </div>
+  </div>
+</footer>

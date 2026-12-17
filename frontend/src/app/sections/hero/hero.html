@@ -1,0 +1,126 @@
+@let t = i18n.t();
+@let p = t.profile;
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero-grid">
+    <!-- Le nom et la photo s'affichent sans animation : ce sont les premiers éléments vus -->
+    <div class="intro">
+      <p class="status">
+        <span class="dot" aria-hidden="true"></span>
+        {{ p.statusLine }}
+      </p>
+
+      <h1 id="hero-title">{{ p.name }}</h1>
+      <p class="role">{{ p.title }}</p>
+      <p class="pitch">{{ p.pitch }}</p>
+
+      <div class="cta">
+        <a class="btn primary" [href]="p.cv.file" download>
+          <app-icon name="download" />
+          {{ t.ui.hero.downloadCv }}
+          <span class="visually-hidden">(PDF, {{ p.cv.size }})</span>
+        </a>
+        <a class="btn" [routerLink]="i18n.home()" fragment="contact" (click)="goTo('contact')">
+          {{ t.ui.hero.contact }}
+          <app-icon name="arrow-right" class="nudge" />
+        </a>
+      </div>
+
+      <div class="meta">
+        <p class="place">
+          <app-icon name="map-pin" />
+          {{ p.city }} · {{ p.mobility }}
+        </p>
+        <ul class="socials" [attr.aria-label]="t.ui.hero.socials">
+          <li>
+            <a
+              [href]="p.linkedin"
+              target="_blank"
+              rel="noopener"
+              [attr.aria-label]="'LinkedIn ' + t.ui.newTab"
+              title="LinkedIn"
+            >
+              <app-icon name="linkedin" />
+            </a>
+          </li>
+          <li>
+            <a
+              [href]="p.github"
+              target="_blank"
+              rel="noopener"
+              [attr.aria-label]="'GitHub ' + t.ui.newTab"
+              title="GitHub"
+            >
+              <app-icon name="github" />
+            </a>
+          </li>
+          <li>
+            <a
+              [href]="'mailto:' + p.email"
+              [attr.aria-label]="t.ui.hero.emailMe"
+              [attr.title]="t.ui.contact.email"
+            >
+              <app-icon name="mail" />
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="visual">
+      <div class="frame">
+        <img
+          [src]="p.portrait.base + '-680.webp'"
+          [srcset]="p.portrait.base + '-420.webp 420w, ' + p.portrait.base + '-680.webp 680w'"
+          sizes="(max-width: 900px) min(84vw, 380px), 420px"
+          [width]="p.portrait.width"
+          [height]="p.portrait.height"
+          [alt]="p.portrait.alt"
+          fetchpriority="high"
+        />
+      </div>
+
+      @let school = t.ui.hero.chipSchool;
+      <div class="chip chip-school">
+        <span class="logo-tile chip-logo wide">
+          <img
+            [src]="school.logo.src"
+            alt=""
+            [width]="school.logo.width"
+            [height]="school.logo.height"
+          />
+        </span>
+        <span>
+          <strong>{{ school.title }}</strong>
+          <small>{{ school.sub }}</small>
+        </span>
+      </div>
+
+      @let xp = t.ui.hero.chipXp;
+      <a
+        class="chip chip-xp"
+        [routerLink]="i18n.home()"
+        fragment="case-study"
+        (click)="goTo('case-study')"
+      >
+        <span class="logo-tile chip-logo">
+          <img [src]="xp.logo.src" alt="" [width]="xp.logo.width" [height]="xp.logo.height" />
+        </span>
+        <span>
+          <strong>{{ xp.title }}</strong>
+          <small>{{ xp.sub }}</small>
+        </span>
+      </a>
+    </div>
+  </div>
+
+  <div class="container">
+    <dl class="figures">
+      @for (f of t.keyFigures; track f.value; let i = $index) {
+        <div appReveal [revealDelay]="i * 80">
+          <dt>{{ f.value }}</dt>
+          <dd [innerHTML]="f.label"></dd>
+        </div>
+      }
+    </dl>
+  </div>
+</section>

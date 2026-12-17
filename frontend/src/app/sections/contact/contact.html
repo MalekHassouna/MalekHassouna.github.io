@@ -1,0 +1,136 @@
+@let t = i18n.t();
+@let ui = t.ui.contact;
+@let p = t.profile;
+@let emailParts = p.email.split('@');
+<section id="contact" class="section alt contact" aria-labelledby="contact-title">
+  <div class="container contact-grid">
+    <div class="info" appReveal>
+      <span class="eyebrow"><span class="num">07</span> {{ ui.eyebrow }}</span>
+      <h2 id="contact-title">{{ ui.title }}</h2>
+      <p class="lead" [innerHTML]="ui.lead"></p>
+
+      <ul class="channels">
+        <li>
+          <span class="c-icon"><app-icon name="mail" /></span>
+          <div>
+            <span class="c-label">{{ ui.email }}</span>
+            <!-- <wbr> : si l'adresse doit se couper, c'est avant « @ », jamais au milieu d'un mot -->
+            <a [href]="'mailto:' + p.email">{{ emailParts[0] }}<wbr />&#64;{{ emailParts[1] }}</a>
+          </div>
+          <button
+            type="button"
+            class="copy"
+            (click)="copyEmail()"
+            [class.done]="copied()"
+            [attr.aria-label]="copied() ? ui.copiedAria : ui.copyAria"
+          >
+            <app-icon [name]="copied() ? 'check' : 'copy'" />
+            <span class="copy-text">{{ copied() ? ui.copied : ui.copy }}</span>
+          </button>
+        </li>
+        <li>
+          <span class="c-icon"><app-icon name="linkedin" /></span>
+          <div>
+            <span class="c-label">LinkedIn</span>
+            <a [href]="p.linkedin" target="_blank" rel="noopener"
+              >{{ p.name }}<span class="visually-hidden"> {{ t.ui.newTab }}</span></a
+            >
+          </div>
+        </li>
+        <li>
+          <span class="c-icon"><app-icon name="github" /></span>
+          <div>
+            <span class="c-label">GitHub</span>
+            <a [href]="p.github" target="_blank" rel="noopener"
+              >{{ p.githubHandle }}<span class="visually-hidden"> {{ t.ui.newTab }}</span></a
+            >
+          </div>
+        </li>
+        <li>
+          <span class="c-icon"><app-icon name="map-pin" /></span>
+          <div>
+            <span class="c-label">{{ ui.location }}</span>
+            <span>{{ p.city }} · {{ p.mobility }}</span>
+          </div>
+        </li>
+      </ul>
+      <p class="visually-hidden" aria-live="polite">{{ copied() ? ui.copiedAria : '' }}</p>
+    </div>
+
+    <form
+      class="form card"
+      #f="ngForm"
+      (ngSubmit)="send(f)"
+      novalidate
+      appReveal
+      [revealDelay]="120"
+    >
+      <h3>{{ ui.formTitle }}</h3>
+      <p class="required">{{ ui.required }}</p>
+
+      @let nameError = name.invalid && (name.touched || f.submitted);
+      <div class="field">
+        <label for="c-name">{{ ui.name }} <span aria-hidden="true">*</span></label>
+        <input
+          id="c-name"
+          name="name"
+          [(ngModel)]="form.name"
+          #name="ngModel"
+          required
+          autocomplete="name"
+          [attr.aria-invalid]="nameError"
+          [attr.aria-describedby]="nameError ? 'c-name-err' : null"
+        />
+        @if (nameError) {
+          <p class="error" id="c-name-err">{{ ui.nameError }}</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="c-company"
+          >{{ ui.company }} <small>{{ ui.optional }}</small></label
+        >
+        <input
+          id="c-company"
+          name="company"
+          [(ngModel)]="form.company"
+          autocomplete="organization"
+        />
+      </div>
+
+      @let messageError = message.invalid && (message.touched || f.submitted);
+      <div class="field">
+        <label for="c-message">{{ ui.message }} <span aria-hidden="true">*</span></label>
+        <textarea
+          id="c-message"
+          name="message"
+          rows="5"
+          [(ngModel)]="form.message"
+          #message="ngModel"
+          required
+          minlength="10"
+          [attr.aria-invalid]="messageError"
+          [attr.aria-describedby]="messageError ? 'c-message-err' : null"
+        ></textarea>
+        @if (messageError) {
+          <p class="error" id="c-message-err">{{ ui.messageError }}</p>
+        }
+      </div>
+
+      <button class="btn primary" type="submit">
+        {{ ui.submit }}
+        <app-icon name="arrow-right" class="nudge" />
+      </button>
+
+      <p class="note" aria-live="polite">
+        @if (sent()) {
+          {{ ui.fallback }}
+          <a [href]="'mailto:' + p.email">{{ p.email }}</a
+          >.
+        } @else {
+          {{ ui.note }}
+        }
+      </p>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,67 @@
+@let t = i18n.t();
+<section id="experience" class="section" aria-labelledby="experience-title">
+  <div class="container">
+    <div class="section-head" appReveal>
+      <span class="eyebrow"><span class="num">02</span> {{ t.ui.experience.eyebrow }}</span>
+      <h2 id="experience-title">{{ t.ui.experience.title }}</h2>
+      <p class="lead">{{ t.ui.experience.lead }}</p>
+    </div>
+
+    <ol class="timeline">
+      @for (xp of t.experiences; track xp.company; let first = $first) {
+        <li [class.current]="first" appReveal>
+          <span class="marker" aria-hidden="true"></span>
+
+          <article class="card xp">
+            <header>
+              <span class="logo-tile company-logo">
+                <img
+                  [src]="xp.logo.src"
+                  alt=""
+                  [width]="xp.logo.width"
+                  [height]="xp.logo.height"
+                  loading="lazy"
+                />
+              </span>
+              <div class="title">
+                <h3>{{ xp.role }}</h3>
+                <p class="company">{{ xp.company }}</p>
+              </div>
+              <p class="when">
+                <span class="period">{{ xp.period }}</span>
+                <span class="duration">{{ xp.duration }}</span>
+              </p>
+            </header>
+
+            <p class="context">{{ xp.context }}</p>
+
+            <ul class="highlights">
+              @for (h of xp.highlights; track $index) {
+                <li [innerHTML]="h"></li>
+              }
+            </ul>
+
+            <div class="foot">
+              <ul class="tags" [attr.aria-label]="t.ui.experience.tech">
+                @for (tech of xp.stack; track tech) {
+                  <li>{{ tech }}</li>
+                }
+              </ul>
+              @if (xp.caseStudy; as anchor) {
+                <a
+                  class="link-arrow"
+                  [routerLink]="i18n.home()"
+                  [fragment]="anchor"
+                  (click)="goTo(anchor)"
+                >
+                  {{ t.ui.experience.caseStudyLink }}
+                  <app-icon name="arrow-right" />
+                </a>
+              }
+            </div>
+          </article>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
