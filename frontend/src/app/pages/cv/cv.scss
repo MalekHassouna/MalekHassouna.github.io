@@ -47,23 +47,6 @@
   opacity: 0.8;
 }
 
-.notice {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.6rem;
-  margin: -0.5rem 0 1.5rem;
-  padding: 0.85rem 1rem;
-  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
-  border-radius: var(--radius-s);
-  background: var(--accent-soft);
-  font-size: 0.93rem;
-
-  app-icon {
-    margin-top: 0.2rem;
-    color: var(--accent);
-  }
-}
-
 .viewer {
   overflow: hidden;
   box-shadow: var(--shadow-m);

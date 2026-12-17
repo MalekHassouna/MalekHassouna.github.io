@@ -30,6 +30,8 @@ export interface Experience {
   logo: Logo;
   period: string;
   duration: string;
+  /** Ville et pays du poste */
+  place: string;
   context: string;
   highlights: string[]; // html
   stack: string[];
@@ -90,7 +92,8 @@ export interface Content {
     github: string;
     githubHandle: string;
     linkedin: string;
-    cv: { file: string; inThisLanguage: boolean; size: string };
+    /** CV PDF dans la langue de la page, avec son poids affiché à côté du lien */
+    cv: { file: string; size: string };
     portrait: Photo;
   };
   sections: { id: string; label: string }[];
@@ -216,7 +219,6 @@ export interface Content {
       eyebrow: string;
       title: string;
       subtitle: string;
-      notice?: string;
       download: string;
       openTab: string;
       iframeTitle: string;
@@ -251,9 +253,11 @@ export const CONTACT = {
   linkedin: 'https://www.linkedin.com/in/malek-hassouna-7a3713247/',
 };
 
-/** CV en PDF (dossier public/documents : ne pas nommer un dossier comme une route) */
+/** CV en PDF (dossier public/documents : ne pas nommer un dossier comme une route).
+ *  Le nom du fichier est celui que le recruteur verra en le téléchargeant. */
 export const CV_FILES = {
-  fr: 'documents/Malek_Hassouna_CV_FR.pdf',
+  fr: 'documents/CV_Malek_Hassouna_Ingenieur_IA_FR.pdf',
+  en: 'documents/Resume_Malek_Hassouna_AI_Engineer_EN.pdf',
 };
 
 /** Identifiants des sections : les mêmes dans les deux langues (liens partageables) */
@@ -300,7 +304,20 @@ export const STACKS = {
     'GPT',
     'Mistral',
   ],
-  ey: ['.NET (C#)', 'Angular', 'Python (FastAPI)', 'SQL Server', 'Docker', 'Sentence-Transformers'],
+  ey: [
+    'C#',
+    '.NET 8',
+    'Angular',
+    'TypeScript',
+    'Python',
+    'FastAPI',
+    'SQL Server',
+    'Sentence-Transformers',
+    'Gemini',
+    'JWT',
+    'Docker',
+    'Azure DevOps',
+  ],
   diagnosis: ['LangChain', 'CrewAI', 'OpenAI GPT-4', 'Mistral', 'PubMed', 'LlamaIndex', 'FastAPI'],
   credit: ['PySpark', 'Python', 'Angular', 'API REST', 'ELK Stack'],
   models: ['Claude', 'GPT', 'Mistral'],
@@ -318,7 +335,7 @@ export const STACKS = {
   ],
   ml: ['NumPy', 'Pandas', 'Scikit-learn', 'TensorFlow', 'PyTorch', 'PySpark'],
   databases: ['PostgreSQL', 'MySQL', 'SQL Server', 'MongoDB'],
-  languages: ['Python', 'C', 'C++', 'C#', 'PL/SQL', 'AL'],
+  languages: ['Python', 'C', 'C++', 'C#', 'TypeScript', 'PL/SQL', 'AL'],
   frameworks: ['Angular', 'Django', 'Node.js', '.NET'],
   libraries: ['ReportLab', 'Graphviz', 'Matplotlib'],
   evaluation: ['Hit@K', 'MRR', 'NDCG', 'Qdrant'],
@@ -331,10 +348,14 @@ export const STACKS = {
  */
 export function frenchTypography<T>(value: T): T {
   if (typeof value === 'string') {
-    return value
-      .replace(/ ([:;!?»])/g, ' $1')
-      .replace(/« /g, '« ')
-      .replace(/ – /g, ' – ') as T;
+    return (
+      value
+        .replace(/ ([:;!?»])/g, ' $1')
+        .replace(/« /g, '« ')
+        .replace(/ – /g, ' – ')
+        // nombre et unité inséparables : « 85 % », « 1,2 s », « 100 ms », « 6 LLM »
+        .replace(/(\d) (%|s\b|ms\b|LLM\b)/g, '$1\u00a0$2') as T
+    );
   }
   if (Array.isArray(value)) return value.map((v) => frenchTypography(v)) as T;
   if (value && typeof value === 'object') {
