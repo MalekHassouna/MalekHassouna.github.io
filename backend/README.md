@@ -32,6 +32,20 @@ Arrêter MongoDB : `docker compose stop` (les messages sont conservés dans le v
 | Méthode | Adresse | Rôle |
 |---|---|---|
 | GET | `/api/health` | l'API répond-elle, la base est-elle joignable ? |
+| POST | `/api/contact` | reçoit un message du formulaire de contact |
+
+### `POST /api/contact`
+
+Corps JSON : `name`, `email`, `message` (obligatoires), `company` (facultatif), `lang` (`fr` ou `en`).
+
+| Réponse | Cas |
+|---|---|
+| `201 { "status": "sent" }` | message enregistré |
+| `400 { "error": "validation_error", "fields": { "email": "invalid" } }` | champ `required`, `invalid`, `too_short` ou `too_long` |
+| `429 { "error": "too_many_requests" }` | plus de 5 envois en une heure (réglable : `CONTACT_MAX_PER_HOUR`) |
+| `503 { "error": "unavailable" }` | base injoignable : le site propose d'écrire directement par e-mail |
+
+Anti-spam : un champ piège invisible (`website`) ; s'il est rempli, l'API répond « envoyé » mais n'enregistre rien.
 
 ## Organisation
 
@@ -42,6 +56,9 @@ src/
 ├── config.ts   variables d'environnement vérifiées au démarrage (Zod)
 ├── db.ts       connexion à MongoDB (Mongoose)
 └── contact/
-    └── contact.model.ts   forme d'un message, limites, suppression après 1 an (RGPD)
+    ├── contact.model.ts    forme d'un message, limites, suppression après 1 an (RGPD)
+    ├── contact.schema.ts   validation des données reçues (Zod)
+    ├── contact.service.ts  enregistrement puis notification
+    └── contact.routes.ts   route POST /api/contact, limite d'envois, champ piège
 tests/          tests de l'API
 ```

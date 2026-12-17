@@ -22,6 +22,10 @@ const EnvSchema = z.object({
     .string()
     .regex(/^mongodb(\+srv)?:\/\//, 'doit commencer par mongodb:// ou mongodb+srv://')
     .default('mongodb://127.0.0.1:27017/portfolio'),
+  /** Nombre de proxys devant l'API (0 en local, 1 chez la plupart des hébergeurs) */
+  TRUST_PROXY: z.coerce.number().int().min(0).max(5).default(0),
+  /** Anti-spam : envois de messages autorisés par visiteur et par heure */
+  CONTACT_MAX_PER_HOUR: z.coerce.number().int().min(1).max(100).default(5),
 });
 
 export type Config = z.infer<typeof EnvSchema>;
