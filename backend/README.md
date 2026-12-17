@@ -20,7 +20,7 @@ Arrêter MongoDB : `docker compose stop` (les messages sont conservés dans le v
 
 | Commande | Rôle |
 |---|---|
-| `npm run dev` | API en développement (rechargement automatique) |
+| `npm run dev` | API en développement (redémarre à chaque modification du code ou du `.env`) |
 | `npm test` | tests automatiques (Vitest + Supertest) |
 | `npm run typecheck` | vérification du typage TypeScript |
 | `npm run build` | compilation dans `dist/` |
