@@ -1,6 +1,13 @@
 import { createApp } from './app.js';
 import { loadConfig } from './config.js';
+import { createContactService, mongoContactStore } from './contact/contact.service.js';
 import { connectDatabase, disconnectDatabase } from './db.js';
+import {
+  consoleNotifier,
+  createEmailNotifier,
+  createSmtpTransport,
+  mailSettings,
+} from './mail/mailer.js';
 
 const config = loadConfig();
 
@@ -15,7 +22,26 @@ try {
   process.exit(1);
 }
 
-const app = createApp(config);
+// Notification par e-mail si elle est configurée (obligatoire en production, voir config.ts)
+const mail = mailSettings(config);
+let notifier = consoleNotifier;
+if (mail) {
+  const transport = createSmtpTransport(mail);
+  notifier = createEmailNotifier(transport, mail);
+  // Vérifie les identifiants au démarrage, sans bloquer l'API si Gmail ne répond pas
+  transport
+    .verify()
+    .then(() => console.log(`Notifications e-mail actives vers ${mail.to}`))
+    .catch((error: Error) =>
+      console.error(
+        `Connexion SMTP impossible, vérifiez SMTP_USER et SMTP_PASS : ${error.message}`,
+      ),
+    );
+} else {
+  console.warn('Notifications e-mail non configurées (SMTP_USER / SMTP_PASS) : affichage console');
+}
+
+const app = createApp(config, { contact: createContactService(mongoContactStore, notifier) });
 const server = app.listen(config.PORT, () => {
   console.log(`API du portfolio prête sur http://localhost:${config.PORT} (${config.NODE_ENV})`);
 });

@@ -26,6 +26,15 @@ Arrêter MongoDB : `docker compose stop` (les messages sont conservés dans le v
 | `npm run build` | compilation dans `dist/` |
 | `npm start` | lance la version compilée |
 | `npm run format` | mise en forme du code (Prettier) |
+| `npm run mail:test` | envoie un e-mail de test pour vérifier la configuration SMTP |
+
+## Notification par e-mail
+
+Chaque nouveau message déclenche un e-mail (Gmail via SMTP) ; « Répondre » s'adresse directement au visiteur.
+Dans `.env` : `SMTP_USER` (adresse Gmail) et `SMTP_PASS` (**mot de passe d'application** Google, jamais le mot de passe du compte).
+Sans ces deux valeurs, en développement, l'API affiche simplement une ligne dans la console ; en production, elle refuse de démarrer.
+
+Sécurité : contenu du visiteur échappé dans l'e-mail (pas d'injection HTML), sujet et noms sur une ligne (pas d'injection d'en-têtes), connexion TLS 1.2 minimum, délais courts.
 
 ## Routes
 
@@ -60,5 +69,8 @@ src/
     ├── contact.schema.ts   validation des données reçues (Zod)
     ├── contact.service.ts  enregistrement puis notification
     └── contact.routes.ts   route POST /api/contact, limite d'envois, champ piège
+└── mail/
+    └── mailer.ts           e-mail de notification (Nodemailer)
+scripts/send-test-email.ts  vérification de la configuration e-mail
 tests/          tests de l'API
 ```
