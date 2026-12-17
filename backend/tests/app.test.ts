@@ -9,7 +9,8 @@ describe('API', () => {
   it('répond sur /api/health', async () => {
     const res = await request(app).get('/api/health');
     expect(res.status).toBe(200);
-    expect(res.body).toEqual({ status: 'ok' });
+    // Les tests ne se connectent pas à MongoDB : la base est signalée absente
+    expect(res.body).toEqual({ status: 'ok', database: 'down' });
   });
 
   it('renvoie une 404 en JSON pour une adresse inconnue', async () => {
@@ -58,5 +59,10 @@ describe('Configuration', () => {
     const config = loadConfig({ CORS_ORIGINS: 'http://a.fr, http://b.fr' });
     expect(config.CORS_ORIGINS).toEqual(['http://a.fr', 'http://b.fr']);
     expect(config.PORT).toBe(3000);
+    expect(config.MONGODB_URI).toBe('mongodb://127.0.0.1:27017/portfolio');
+  });
+
+  it('refuse une adresse MongoDB invalide', () => {
+    expect(() => loadConfig({ MONGODB_URI: 'http://localhost' })).toThrow(/mongodb:\/\//);
   });
 });

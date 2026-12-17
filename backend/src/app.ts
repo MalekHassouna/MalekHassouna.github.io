@@ -2,6 +2,7 @@ import cors from 'cors';
 import express, { type ErrorRequestHandler, type Express } from 'express';
 import helmet from 'helmet';
 import type { Config } from './config.js';
+import { databaseIsUp } from './db.js';
 
 /**
  * Application Express, sans démarrage du serveur :
@@ -18,9 +19,9 @@ export function createApp(config: Config): Express {
   // Corps JSON limité : un message de contact tient largement dans 10 ko
   app.use(express.json({ limit: '10kb' }));
 
-  // Route de vérification : l'API répond-elle ?
+  // Route de vérification : l'API répond-elle, et la base est-elle joignable ?
   app.get('/api/health', (_req, res) => {
-    res.json({ status: 'ok' });
+    res.json({ status: 'ok', database: databaseIsUp() ? 'up' : 'down' });
   });
 
   // Toute autre adresse : 404 en JSON

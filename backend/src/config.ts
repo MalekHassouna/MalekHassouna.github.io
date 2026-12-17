@@ -18,6 +18,10 @@ const EnvSchema = z.object({
         .filter(Boolean),
     )
     .pipe(z.array(z.url()).min(1)),
+  MONGODB_URI: z
+    .string()
+    .regex(/^mongodb(\+srv)?:\/\//, 'doit commencer par mongodb:// ou mongodb+srv://')
+    .default('mongodb://127.0.0.1:27017/portfolio'),
 });
 
 export type Config = z.infer<typeof EnvSchema>;
