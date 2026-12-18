@@ -1,10 +1,19 @@
 import cors from 'cors';
-import express, { type ErrorRequestHandler, type Express } from 'express';
+import express, { type ErrorRequestHandler, type Express, type RequestHandler } from 'express';
 import { rateLimit } from 'express-rate-limit';
-import helmet from 'helmet';
+import helmetImport from 'helmet';
 import type { Config } from './config.js';
 import { contactRouter } from './contact/contact.routes.js';
 import type { ContactService } from './contact/contact.service.js';
+
+/**
+ * helmet est publié en double format (ESM et CommonJS). Selon le compilateur, l'import par défaut
+ * est la fonction elle-même (TypeScript local, Node.js) ou un module qui la range sous `default`
+ * (vérification de types de Vercel). On accepte les deux formes : même résultat à l'exécution.
+ */
+const helmet = (
+  typeof helmetImport === 'function' ? helmetImport : (helmetImport as { default: unknown }).default
+) as () => RequestHandler;
 
 /** Dépendances de l'application : les vraies (services.ts) ou des doublures dans les tests */
 export interface AppServices {
