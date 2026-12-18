@@ -1,7 +1,9 @@
 import request from 'supertest';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
-// Le point d'entrée Vercel se charge avec la configuration de l'environnement (ici : tests)
+// Le point d'entrée Vercel lit la configuration de l'environnement : on la fixe pour le test,
+// y compris quand les tests tournent pendant la construction sur Vercel
+vi.stubEnv('NODE_ENV', 'test');
 const { default: app } = await import('../src/index.js');
 
 describe('Point d’entrée Vercel', () => {
