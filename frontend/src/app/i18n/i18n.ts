@@ -72,7 +72,9 @@ export class I18n {
         el.setAttribute('data-seo', '');
         head.appendChild(el);
       };
-      const url = (lang: Lang) => SITE_URL + PAGE_PATHS[page][lang];
+      // Adresse finale servie par GitHub Pages : les pages sont des dossiers, donc avec « / » final
+      // (sans lui, GitHub redirige ; Google préfère l'adresse définitive)
+      const url = (lang: Lang) => SITE_URL + PAGE_PATHS[page][lang].replace(/^(\/.+?)\/?$/, '$1/');
       link({ rel: 'canonical', href: url(this.lang()) });
       link({ rel: 'alternate', hreflang: 'fr', href: url('fr') });
       link({ rel: 'alternate', hreflang: 'en', href: url('en') });

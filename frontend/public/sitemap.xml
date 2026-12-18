@@ -4,31 +4,31 @@
   <url>
     <loc>https://malekhassouna.github.io/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://malekhassouna.github.io/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://malekhassouna.github.io/en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://malekhassouna.github.io/en/" />
   </url>
   <url>
-    <loc>https://malekhassouna.github.io/en</loc>
+    <loc>https://malekhassouna.github.io/en/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://malekhassouna.github.io/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://malekhassouna.github.io/en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://malekhassouna.github.io/en/" />
   </url>
   <url>
-    <loc>https://malekhassouna.github.io/cv</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://malekhassouna.github.io/cv" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://malekhassouna.github.io/en/cv" />
+    <loc>https://malekhassouna.github.io/cv/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://malekhassouna.github.io/cv/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://malekhassouna.github.io/en/cv/" />
   </url>
   <url>
-    <loc>https://malekhassouna.github.io/en/cv</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://malekhassouna.github.io/cv" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://malekhassouna.github.io/en/cv" />
+    <loc>https://malekhassouna.github.io/en/cv/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://malekhassouna.github.io/cv/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://malekhassouna.github.io/en/cv/" />
   </url>
   <url>
-    <loc>https://malekhassouna.github.io/mentions-legales</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://malekhassouna.github.io/mentions-legales" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://malekhassouna.github.io/en/legal-notice" />
+    <loc>https://malekhassouna.github.io/mentions-legales/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://malekhassouna.github.io/mentions-legales/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://malekhassouna.github.io/en/legal-notice/" />
   </url>
   <url>
-    <loc>https://malekhassouna.github.io/en/legal-notice</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://malekhassouna.github.io/mentions-legales" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://malekhassouna.github.io/en/legal-notice" />
+    <loc>https://malekhassouna.github.io/en/legal-notice/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://malekhassouna.github.io/mentions-legales/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://malekhassouna.github.io/en/legal-notice/" />
   </url>
 </urlset>
