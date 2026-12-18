@@ -32,6 +32,15 @@ describe('API', () => {
     databaseUp = true;
   });
 
+  it('fonctionne sans base de données (e-mail uniquement)', async () => {
+    const noDb = createApp(loadConfig({ NODE_ENV: 'test' }), {
+      contact: createContactService(null),
+    });
+    const res = await request(noDb).get('/api/health');
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({ status: 'ok', database: 'disabled' });
+  });
+
   it('répond aux requêtes préalables CORS du site, en les gardant 10 min', async () => {
     const res = await request(app)
       .options('/api/contact')
@@ -90,7 +99,19 @@ describe('Configuration', () => {
     const config = loadConfig({ CORS_ORIGINS: 'http://a.fr, http://b.fr' });
     expect(config.CORS_ORIGINS).toEqual(['http://a.fr', 'http://b.fr']);
     expect(config.PORT).toBe(3000);
+    // En développement, la base Docker locale est utilisée par défaut…
     expect(config.MONGODB_URI).toBe('mongodb://127.0.0.1:27017/portfolio');
+  });
+
+  it('n’utilise aucune base en production sauf si elle est configurée', () => {
+    const prod = loadConfig({
+      NODE_ENV: 'production',
+      CORS_ORIGINS: 'https://malekhassouna.github.io',
+      SMTP_USER: 'a@gmail.com',
+      SMTP_PASS: 'x',
+    });
+    expect(prod.MONGODB_URI).toBeUndefined();
+    expect(loadConfig({ NODE_ENV: 'test' }).MONGODB_URI).toBeUndefined();
   });
 
   it('refuse une adresse MongoDB invalide', () => {

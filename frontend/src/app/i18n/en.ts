@@ -364,8 +364,9 @@ export const EN: Content = {
         paragraphs: [
           'This website sets no cookies and uses no analytics or advertising tools.',
           'Your light or dark theme choice is stored only in your browser (local storage); it is never sent anywhere.',
-          'Information sent through the contact form (name, email, company and message) is stored in a protected database and forwarded to me by email, only to reply to your request. It is automatically deleted after 12 months and never shared with third parties.',
-          'To prevent abuse, your IP address is kept in memory for one hour at most; it is never stored.',
+          'Information sent through the contact form (name, email, company and message) is only used to reply to your request. It passes through the website API, hosted by <strong>Vercel Inc.</strong> (440 N Barranca Avenue #4133, Covina, CA 91723, United States; servers in Paris), which does not store it, and is then forwarded to me by email through <strong>Gmail</strong> (Google). I keep it in my mailbox for 12 months at most, and it is never sold or shared.',
+          'These providers are US companies certified under the EU–U.S. Data Privacy Framework.',
+          'To prevent abuse, your IP address is kept in memory for one hour at most, without being stored; the API host may briefly keep technical logs (including IP addresses) for security purposes.',
           'Under the GDPR, you can request access to, correction or deletion of your data by writing to the address above, and lodge a complaint with the CNIL, the French data protection authority (cnil.fr).',
         ],
       },

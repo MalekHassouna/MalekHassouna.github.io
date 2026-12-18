@@ -1,0 +1,23 @@
+# Mises à jour de sécurité automatiques : GitHub propose une pull request
+# quand une dépendance (npm ou action GitHub) a une nouvelle version.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule:
+      interval: monthly
+    groups:
+      angular:
+        patterns: ['@angular/*', '@angular-devkit/*']
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: npm
+    directory: /backend
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

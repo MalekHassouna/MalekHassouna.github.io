@@ -34,9 +34,10 @@ export function createSmtpTransport(settings: MailSettings): Transporter {
     requireTLS: true,
     auth: { user: settings.user, pass: settings.pass },
     tls: { minVersion: 'TLSv1.2' },
-    connectionTimeout: 10_000,
-    greetingTimeout: 10_000,
-    socketTimeout: 15_000,
+    // Le site abandonne au bout de 15 s : l'envoi doit réussir ou échouer avant
+    connectionTimeout: 5_000,
+    greetingTimeout: 5_000,
+    socketTimeout: 8_000,
   });
 }
 

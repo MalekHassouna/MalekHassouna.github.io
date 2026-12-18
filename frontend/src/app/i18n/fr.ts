@@ -376,8 +376,9 @@ const FR_RAW: Content = {
         paragraphs: [
           'Ce site ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience ni de publicité.',
           'Le choix du thème clair ou sombre est enregistré uniquement dans votre navigateur (stockage local) ; il n’est jamais transmis.',
-          'Les informations envoyées par le formulaire de contact (nom, e-mail, entreprise et message) sont enregistrées dans une base de données protégée et me sont transmises par e-mail, uniquement pour répondre à votre demande. Elles sont supprimées automatiquement au bout de 12 mois et ne sont jamais cédées à des tiers.',
-          'Pour limiter les envois abusifs, votre adresse IP est gardée en mémoire une heure au plus ; elle n’est jamais enregistrée.',
+          'Les informations envoyées par le formulaire de contact (nom, e-mail, entreprise et message) servent uniquement à répondre à votre demande. Elles transitent par l’API du site, hébergée par <strong>Vercel Inc.</strong> (440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis ; serveurs à Paris), qui ne les enregistre pas, puis me sont transmises par e-mail via <strong>Gmail</strong> (Google). Je les conserve dans ma messagerie au plus 12 mois, et elles ne sont jamais vendues ni cédées.',
+          'Ces prestataires sont des sociétés américaines certifiées au cadre de protection des données UE–États-Unis (Data Privacy Framework).',
+          'Pour limiter les envois abusifs, votre adresse IP est gardée en mémoire une heure au plus, sans être enregistrée ; l’hébergeur de l’API peut conserver brièvement des journaux techniques (dont l’adresse IP) pour la sécurité du service.',
           'Conformément au RGPD, vous pouvez demander l’accès, la rectification ou la suppression de vos données en écrivant à l’adresse ci-dessus, et adresser une réclamation à la CNIL (cnil.fr).',
         ],
       },

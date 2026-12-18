@@ -9,7 +9,8 @@ import type { ContactService } from './contact/contact.service.js';
 /** Dépendances de l'application : les vraies (services.ts) ou des doublures dans les tests */
 export interface AppServices {
   contact: ContactService;
-  database: { ping(): Promise<boolean> };
+  /** Absente quand l'API fonctionne sans base (e-mail uniquement) */
+  database?: { ping(): Promise<boolean> };
 }
 
 /**
@@ -45,10 +46,14 @@ export function createApp(config: Config, services: AppServices): Express {
     '/api/health',
     rateLimit({ windowMs: 60_000, limit: 30, standardHeaders: 'draft-8', legacyHeaders: false }),
     async (_req, res) => {
+      res.set('Cache-Control', 'no-store');
+      if (!services.database) {
+        res.json({ status: 'ok', database: 'disabled' });
+        return;
+      }
       const up = await services.database.ping();
       res
         .status(up ? 200 : 503)
-        .set('Cache-Control', 'no-store')
         .json({ status: up ? 'ok' : 'degraded', database: up ? 'up' : 'down' });
     },
   );

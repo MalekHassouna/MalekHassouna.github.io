@@ -3,6 +3,7 @@ import { provideHttpClient, withFetch } from '@angular/common/http';
 import {
   ApplicationConfig,
   inject,
+  isDevMode,
   PLATFORM_ID,
   provideAppInitializer,
   provideBrowserGlobalErrorListeners,
@@ -16,7 +17,9 @@ import {
   withInMemoryScrolling,
 } from '@angular/router';
 import { routes } from './app.routes';
+import { API_URL } from './i18n/content';
 import { I18n } from './i18n/i18n';
+import { API_BASE_URL } from './services/contact-api';
 import { goToSection, navHeight } from './shared/scroll';
 
 /**
@@ -56,6 +59,8 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     // Appels à l'API (formulaire de contact) avec fetch, compatible avec le pré-rendu
     provideHttpClient(withFetch()),
+    // En production, l'API est sur Vercel ; en développement, /api est relayé vers l'API locale
+    { provide: API_BASE_URL, useFactory: () => (isDevMode() ? '' : API_URL) },
     provideRouter(
       routes,
       withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' }),

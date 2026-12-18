@@ -30,10 +30,16 @@ export interface ContactService {
   submit(message: ContactInput): Promise<void>;
 }
 
+/**
+ * - Avec une base : le message est enregistré (indispensable), puis Malek est prévenu (au mieux).
+ * - Sans base : l'e-mail est le seul canal, donc indispensable ; s'il échoue, l'erreur remonte
+ *   et le visiteur se voit proposer l'adresse e-mail directe. Aucun message perdu en silence.
+ */
 export function createContactService(
-  store: ContactStore,
+  store: ContactStore | null,
   notifier: ContactNotifier = noNotification,
 ): ContactService {
+  if (!store) return { submit: (message) => notifier.notify(message) };
   return {
     async submit(message) {
       await store.save(message);

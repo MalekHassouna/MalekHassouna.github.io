@@ -19,11 +19,18 @@ export const PAGE_PATHS: Record<Exclude<Page, 'notFound'>, Record<Lang, string>>
 };
 
 /**
- * Adresse publique du site, sans « / » final (ex. 'https://www.exemple.fr').
- * À renseigner à la mise en ligne : elle active les balises canonical, hreflang,
- * og:url et og:image, qui exigent des adresses absolues.
+ * Adresse publique du site (GitHub Pages), sans « / » final.
+ * Elle active les balises canonical, hreflang, og:url et og:image (adresses absolues).
+ * Mise à jour aussi : public/robots.txt et public/sitemap.xml.
  */
-export const SITE_URL = '';
+export const SITE_URL = 'https://malekhassouna.github.io';
+
+/**
+ * Adresse de l'API en production (Vercel). En développement, le site appelle /api
+ * sur son propre serveur, qui relaie vers l'API locale (proxy.conf.json).
+ * Le script scripts/postbuild-pages.mjs la lit pour autoriser ce seul domaine (CSP).
+ */
+export const API_URL = 'https://malekhassouna-api.vercel.app';
 
 /** Image d'aperçu des partages (LinkedIn, messageries), 1200 × 630 */
 export const OG_IMAGES: Record<Lang, string> = {
@@ -33,9 +40,14 @@ export const OG_IMAGES: Record<Lang, string> = {
 
 /**
  * Hébergeur du site, obligatoire dans les mentions légales (loi pour la confiance
- * dans l'économie numérique, art. 6). À renseigner à la mise en ligne.
+ * dans l'économie numérique, art. 6). Adresse publiée dans la déclaration de
+ * confidentialité de GitHub (aucun numéro de téléphone n'y est publié).
  */
-export const HOSTING = { name: '', address: '', website: '' };
+export const HOSTING = {
+  name: 'GitHub, Inc. (GitHub Pages)',
+  address: '88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA',
+  website: 'https://github.com',
+};
 
 export interface Logo {
   src: string;

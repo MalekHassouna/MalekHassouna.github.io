@@ -134,6 +134,27 @@ describe('POST /api/contact', () => {
     expect(res.body).toEqual({ error: 'unavailable' });
   });
 
+  describe('sans base de données (production)', () => {
+    const appWithoutDb = () =>
+      createApp(loadConfig({ NODE_ENV: 'test' }), {
+        contact: createContactService(null, notifier),
+      });
+
+    it('transmet le message par e-mail', async () => {
+      const res = await post(appWithoutDb(), valid);
+      expect(res.status).toBe(201);
+      expect(notified).toHaveLength(1);
+      expect(saved).toHaveLength(0);
+    });
+
+    it('signale l’échec de l’e-mail au visiteur (503), qui peut écrire directement', async () => {
+      notifierFails = true;
+      const res = await post(appWithoutDb(), valid);
+      expect(res.status).toBe(503);
+      expect(res.body).toEqual({ error: 'unavailable' });
+    });
+  });
+
   it('confirme l’envoi même si la notification échoue (le message est en base)', async () => {
     notifierFails = true;
     const res = await post(makeApp(), valid);

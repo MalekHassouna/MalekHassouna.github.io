@@ -23,10 +23,14 @@ const EnvSchema = z
           .filter(Boolean),
       )
       .pipe(z.array(z.url()).min(1)),
-    MONGODB_URI: z
-      .string()
-      .regex(/^mongodb(\+srv)?:\/\//, 'doit commencer par mongodb:// ou mongodb+srv://')
-      .default('mongodb://127.0.0.1:27017/portfolio'),
+    /**
+     * Base MongoDB facultative. Sans elle, les messages sont seulement transmis par e-mail
+     * (choix retenu en production : aucune donnée personnelle stockée côté serveur).
+     * En développement, la base Docker locale est utilisée par défaut.
+     */
+    MONGODB_URI: optional(
+      z.string().regex(/^mongodb(\+srv)?:\/\//, 'doit commencer par mongodb:// ou mongodb+srv://'),
+    ),
     /** Nombre de proxys devant l'API (0 en local, 1 chez la plupart des hébergeurs) */
     TRUST_PROXY: z.coerce.number().int().min(0).max(5).default(0),
     /** Anti-spam : envois de messages autorisés par visiteur et par heure */
@@ -63,7 +67,12 @@ const EnvSchema = z
         });
       }
     }
-  });
+  })
+  .transform((env) =>
+    env.MONGODB_URI || env.NODE_ENV !== 'development'
+      ? env
+      : { ...env, MONGODB_URI: 'mongodb://127.0.0.1:27017/portfolio' },
+  );
 
 export type Config = z.infer<typeof EnvSchema>;
 

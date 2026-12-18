@@ -40,7 +40,7 @@ Sécurité : contenu du visiteur échappé dans l'e-mail (pas d'injection HTML),
 
 | Méthode | Adresse | Rôle |
 |---|---|---|
-| GET | `/api/health` | surveillance : `200` si l'API et la base répondent, `503` sinon (interroge vraiment la base, ce qui évite aussi la mise en pause d'Atlas) |
+| GET | `/api/health` | surveillance : `200` si l'API répond (`database: disabled` sans base ; avec une base, `503` si elle ne répond pas) |
 | POST | `/api/contact` | reçoit un message du formulaire de contact |
 
 ### `POST /api/contact`
@@ -83,6 +83,9 @@ tests/                      tests de l'API (sans vraie base : doublures)
 - `vercel.json` : fonction en région **Paris (`cdg1`)**, durée maximale 20 s, et la construction lance
   `npm run typecheck && npm test` : une version qui ne passe pas les tests n'est jamais mise en ligne.
 - Variables d'environnement à définir dans Vercel (jamais dans le code) : `NODE_ENV=production`,
-  `MONGODB_URI` (Atlas), `CORS_ORIGINS=https://malekhassouna.github.io`, `TRUST_PROXY=1`,
-  `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`, `MAIL_TO`. En production, l'API refuse de démarrer
-  si l'e-mail n'est pas configuré ou si une origine autorisée n'est pas en HTTPS.
+  `CORS_ORIGINS=https://malekhassouna.github.io`, `TRUST_PROXY=1`, `SMTP_USER`, `SMTP_PASS`,
+  `MAIL_FROM`, `MAIL_TO`. En production, l'API refuse de démarrer si l'e-mail n'est pas configuré
+  ou si une origine autorisée n'est pas en HTTPS.
+- **Sans base de données en production** (choix de minimisation des données) : le message est
+  transmis par e-mail ; si l'envoi échoue, l'API répond `503` et le site propose l'adresse directe.
+  Pour ajouter une base plus tard (ex. MongoDB Atlas), il suffit de définir `MONGODB_URI`.

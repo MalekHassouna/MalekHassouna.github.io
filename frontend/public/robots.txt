@@ -1,0 +1,5 @@
+# Le site peut être indexé entièrement ; la page 404 porte une balise noindex.
+User-agent: *
+Allow: /
+
+Sitemap: https://malekhassouna.github.io/sitemap.xml
