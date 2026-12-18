@@ -1,3 +1,4 @@
+import { connectDatabase } from '../db.js';
 import { Contact } from './contact.model.js';
 import type { ContactInput } from './contact.schema.js';
 
@@ -6,17 +7,21 @@ export interface ContactStore {
   save(message: ContactInput): Promise<void>;
 }
 
-/** Comment Malek est prévenu d'un nouveau message (e-mail à l'étape suivante) */
+/** Comment Malek est prévenu d'un nouveau message (e-mail, voir mail/mailer.ts) */
 export interface ContactNotifier {
   notify(message: ContactInput): Promise<void>;
 }
 
-export const mongoContactStore: ContactStore = {
-  async save({ company, ...message }) {
-    // Entreprise non renseignée : le champ est absent du document, pas « undefined »
-    await Contact.create(company ? { ...message, company } : message);
-  },
-};
+/** Stockage dans MongoDB, connexion établie à la première utilisation puis réutilisée */
+export function createMongoContactStore(uri: string): ContactStore {
+  return {
+    async save({ company, ...message }) {
+      await connectDatabase(uri);
+      // Entreprise non renseignée : le champ est absent du document, pas « undefined »
+      await Contact.create(company ? { ...message, company } : message);
+    },
+  };
+}
 
 export const noNotification: ContactNotifier = { notify: async () => {} };
 
@@ -26,7 +31,7 @@ export interface ContactService {
 }
 
 export function createContactService(
-  store: ContactStore = mongoContactStore,
+  store: ContactStore,
   notifier: ContactNotifier = noNotification,
 ): ContactService {
   return {

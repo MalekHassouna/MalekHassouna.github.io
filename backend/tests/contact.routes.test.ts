@@ -1,6 +1,5 @@
 import request from 'supertest';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { createApp } from '../src/app.js';
 import { loadConfig } from '../src/config.js';
 import type { ContactInput } from '../src/contact/contact.schema.js';
 import {
@@ -8,6 +7,7 @@ import {
   type ContactStore,
   createContactService,
 } from '../src/contact/contact.service.js';
+import { createApp } from '../src/create-app.js';
 
 const valid = {
   name: 'Julie Martin',
@@ -38,7 +38,10 @@ const notifier: ContactNotifier = {
 
 function makeApp(env: Record<string, string> = {}) {
   const config = loadConfig({ NODE_ENV: 'test', ...env });
-  return createApp(config, { contact: createContactService(store, notifier) });
+  return createApp(config, {
+    contact: createContactService(store, notifier),
+    database: { ping: async () => true },
+  });
 }
 
 const post = (app: ReturnType<typeof makeApp>, body: unknown) =>

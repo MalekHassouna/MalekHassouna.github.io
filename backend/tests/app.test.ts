@@ -1,16 +1,47 @@
 import request from 'supertest';
 import { describe, expect, it } from 'vitest';
-import { createApp } from '../src/app.js';
 import { loadConfig } from '../src/config.js';
+import { createContactService } from '../src/contact/contact.service.js';
+import { createApp } from '../src/create-app.js';
 
-const app = createApp(loadConfig({ NODE_ENV: 'test', CORS_ORIGINS: 'http://localhost:4200' }));
+// Doublures : pas de vraie base dans ces tests
+let databaseUp = true;
+const services = {
+  contact: createContactService({ save: async () => {} }),
+  database: { ping: async () => databaseUp },
+};
+const app = createApp(
+  loadConfig({ NODE_ENV: 'test', CORS_ORIGINS: 'http://localhost:4200' }),
+  services,
+);
 
 describe('API', () => {
-  it('répond sur /api/health', async () => {
+  it('répond sur /api/health quand la base répond', async () => {
+    databaseUp = true;
     const res = await request(app).get('/api/health');
     expect(res.status).toBe(200);
-    // Les tests ne se connectent pas à MongoDB : la base est signalée absente
-    expect(res.body).toEqual({ status: 'ok', database: 'down' });
+    expect(res.body).toEqual({ status: 'ok', database: 'up' });
+    expect(res.headers['cache-control']).toBe('no-store');
+  });
+
+  it('signale une panne de base par un 503 (pour la surveillance)', async () => {
+    databaseUp = false;
+    const res = await request(app).get('/api/health');
+    expect(res.status).toBe(503);
+    expect(res.body).toEqual({ status: 'degraded', database: 'down' });
+    databaseUp = true;
+  });
+
+  it('répond aux requêtes préalables CORS du site, en les gardant 10 min', async () => {
+    const res = await request(app)
+      .options('/api/contact')
+      .set('Origin', 'http://localhost:4200')
+      .set('Access-Control-Request-Method', 'POST')
+      .set('Access-Control-Request-Headers', 'content-type');
+    expect(res.status).toBe(204);
+    expect(res.headers['access-control-allow-origin']).toBe('http://localhost:4200');
+    expect(res.headers['access-control-allow-methods']).toBe('GET,POST');
+    expect(res.headers['access-control-max-age']).toBe('600');
   });
 
   it('renvoie une 404 en JSON pour une adresse inconnue', async () => {

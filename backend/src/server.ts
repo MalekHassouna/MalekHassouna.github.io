@@ -1,16 +1,16 @@
-import { createApp } from './app.js';
+/**
+ * Démarrage en serveur classique : développement local (`npm run dev`) et Docker.
+ * Sur Vercel, c'est index.ts qui sert de point d'entrée.
+ */
 import { loadConfig } from './config.js';
-import { createContactService, mongoContactStore } from './contact/contact.service.js';
+import { createApp } from './create-app.js';
 import { connectDatabase, disconnectDatabase } from './db.js';
-import {
-  consoleNotifier,
-  createEmailNotifier,
-  createSmtpTransport,
-  mailSettings,
-} from './mail/mailer.js';
+import { createSmtpTransport, mailSettings } from './mail/mailer.js';
+import { createServices } from './services.js';
 
 const config = loadConfig();
 
+// En serveur classique, on vérifie la base dès le démarrage : erreur claire tout de suite
 try {
   await connectDatabase(config.MONGODB_URI);
   console.log('Connecté à MongoDB');
@@ -22,26 +22,24 @@ try {
   process.exit(1);
 }
 
-// Notification par e-mail si elle est configurée (obligatoire en production, voir config.ts)
+// Vérifie les identifiants SMTP au démarrage, sans bloquer l'API si Gmail ne répond pas
 const mail = mailSettings(config);
-let notifier = consoleNotifier;
 if (mail) {
-  const transport = createSmtpTransport(mail);
-  notifier = createEmailNotifier(transport, mail);
-  // Vérifie les identifiants au démarrage, sans bloquer l'API si Gmail ne répond pas
-  transport
+  const probe = createSmtpTransport(mail);
+  probe
     .verify()
     .then(() => console.log(`Notifications e-mail actives vers ${mail.to}`))
     .catch((error: Error) =>
       console.error(
         `Connexion SMTP impossible, vérifiez SMTP_USER et SMTP_PASS : ${error.message}`,
       ),
-    );
+    )
+    .finally(() => probe.close());
 } else {
   console.warn('Notifications e-mail non configurées (SMTP_USER / SMTP_PASS) : affichage console');
 }
 
-const app = createApp(config, { contact: createContactService(mongoContactStore, notifier) });
+const app = createApp(config, createServices(config));
 const server = app.listen(config.PORT, () => {
   console.log(`API du portfolio prête sur http://localhost:${config.PORT} (${config.NODE_ENV})`);
 });

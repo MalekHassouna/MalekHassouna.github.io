@@ -139,3 +139,9 @@ export const consoleNotifier: ContactNotifier = {
     console.log(`Nouveau message de ${oneLine(message.name)} (notification e-mail non configurée)`);
   },
 };
+
+/** Notifier e-mail si SMTP est configuré, sinon console (développement uniquement : voir config.ts) */
+export function createNotifier(config: Config): ContactNotifier {
+  const settings = mailSettings(config);
+  return settings ? createEmailNotifier(createSmtpTransport(settings), settings) : consoleNotifier;
+}

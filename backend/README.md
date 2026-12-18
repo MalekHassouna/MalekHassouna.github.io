@@ -40,7 +40,7 @@ Sécurité : contenu du visiteur échappé dans l'e-mail (pas d'injection HTML),
 
 | Méthode | Adresse | Rôle |
 |---|---|---|
-| GET | `/api/health` | l'API répond-elle, la base est-elle joignable ? |
+| GET | `/api/health` | surveillance : `200` si l'API et la base répondent, `503` sinon (interroge vraiment la base, ce qui évite aussi la mise en pause d'Atlas) |
 | POST | `/api/contact` | reçoit un message du formulaire de contact |
 
 ### `POST /api/contact`
@@ -60,17 +60,29 @@ Anti-spam : un champ piège invisible (`website`) ; s'il est rempli, l'API répo
 
 ```
 src/
-├── server.ts   démarrage et arrêt propre
-├── app.ts      application Express : sécurité (Helmet, CORS), routes, erreurs
-├── config.ts   variables d'environnement vérifiées au démarrage (Zod)
-├── db.ts       connexion à MongoDB (Mongoose)
-└── contact/
-    ├── contact.model.ts    forme d'un message, limites, suppression après 1 an (RGPD)
-    ├── contact.schema.ts   validation des données reçues (Zod)
-    ├── contact.service.ts  enregistrement puis notification
-    └── contact.routes.ts   route POST /api/contact, limite d'envois, champ piège
+├── index.ts        point d'entrée Vercel (fonction serverless, exporte l'application)
+├── server.ts       point d'entrée serveur classique : local (`npm run dev`) et Docker
+├── create-app.ts   application Express : sécurité (Helmet, CORS), routes, erreurs
+├── services.ts     assemblage des vraies dépendances (MongoDB, e-mail)
+├── config.ts       variables d'environnement vérifiées au démarrage (Zod)
+├── db.ts           connexion MongoDB unique et réutilisée, ping de santé
+├── contact/
+│   ├── contact.model.ts    forme d'un message, limites, suppression après 1 an (RGPD)
+│   ├── contact.schema.ts   validation des données reçues (Zod)
+│   ├── contact.service.ts  enregistrement puis notification
+│   └── contact.routes.ts   route POST /api/contact, limite d'envois, champ piège
 └── mail/
     └── mailer.ts           e-mail de notification (Nodemailer)
 scripts/send-test-email.ts  vérification de la configuration e-mail
-tests/          tests de l'API
+tests/                      tests de l'API (sans vraie base : doublures)
 ```
+
+## Déploiement (Vercel)
+
+- Projet Vercel avec **Root Directory = `backend`** ; Vercel détecte Express via `src/index.ts`.
+- `vercel.json` : fonction en région **Paris (`cdg1`)**, durée maximale 20 s, et la construction lance
+  `npm run typecheck && npm test` : une version qui ne passe pas les tests n'est jamais mise en ligne.
+- Variables d'environnement à définir dans Vercel (jamais dans le code) : `NODE_ENV=production`,
+  `MONGODB_URI` (Atlas), `CORS_ORIGINS=https://malekhassouna.github.io`, `TRUST_PROXY=1`,
+  `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`, `MAIL_TO`. En production, l'API refuse de démarrer
+  si l'e-mail n'est pas configuré ou si une origine autorisée n'est pas en HTTPS.

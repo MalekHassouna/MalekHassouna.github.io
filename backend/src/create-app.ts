@@ -1,23 +1,24 @@
 import cors from 'cors';
 import express, { type ErrorRequestHandler, type Express } from 'express';
+import { rateLimit } from 'express-rate-limit';
 import helmet from 'helmet';
 import type { Config } from './config.js';
 import { contactRouter } from './contact/contact.routes.js';
-import { type ContactService, createContactService } from './contact/contact.service.js';
-import { databaseIsUp } from './db.js';
+import type { ContactService } from './contact/contact.service.js';
 
+/** Dépendances de l'application : les vraies (services.ts) ou des doublures dans les tests */
 export interface AppServices {
   contact: ContactService;
+  database: { ping(): Promise<boolean> };
 }
 
 /**
  * Application Express, sans démarrage du serveur :
- * les tests l'utilisent directement, server.ts la met en écoute.
+ * - server.ts la met en écoute (local, Docker) ;
+ * - index.ts l'exporte pour Vercel ;
+ * - les tests l'utilisent directement.
  */
-export function createApp(
-  config: Config,
-  services: AppServices = { contact: createContactService() },
-): Express {
+export function createApp(config: Config, services: AppServices): Express {
   const app = express();
 
   app.disable('x-powered-by');
@@ -27,14 +28,30 @@ export function createApp(
   // En-têtes de sécurité HTTP (pas de sniffing, pas d'iframe, etc.)
   app.use(helmet());
   // Seul le site Angular peut appeler l'API depuis un navigateur
-  app.use(cors({ origin: config.CORS_ORIGINS, methods: ['GET', 'POST'] }));
+  app.use(
+    cors({
+      origin: config.CORS_ORIGINS,
+      methods: ['GET', 'POST'],
+      allowedHeaders: ['Content-Type'],
+      maxAge: 600, // le navigateur garde l'autorisation 10 min : moins de requêtes préalables
+    }),
+  );
   // Corps JSON limité : un message de contact tient largement dans 10 ko
   app.use(express.json({ limit: '10kb' }));
 
-  // Route de vérification : l'API répond-elle, et la base est-elle joignable ?
-  app.get('/api/health', (_req, res) => {
-    res.json({ status: 'ok', database: databaseIsUp() ? 'up' : 'down' });
-  });
+  // Route de vérification pour la surveillance (UptimeRobot) : l'API répond-elle, la base aussi ?
+  // Elle interroge vraiment la base, ce qui empêche aussi Atlas de la mettre en pause.
+  app.get(
+    '/api/health',
+    rateLimit({ windowMs: 60_000, limit: 30, standardHeaders: 'draft-8', legacyHeaders: false }),
+    async (_req, res) => {
+      const up = await services.database.ping();
+      res
+        .status(up ? 200 : 503)
+        .set('Cache-Control', 'no-store')
+        .json({ status: up ? 'ok' : 'degraded', database: up ? 'up' : 'down' });
+    },
+  );
 
   app.use(
     '/api/contact',
