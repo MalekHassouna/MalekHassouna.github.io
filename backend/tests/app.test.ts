@@ -114,6 +114,20 @@ describe('Configuration', () => {
     expect(loadConfig({ NODE_ENV: 'test' }).MONGODB_URI).toBeUndefined();
   });
 
+  it('se considère en production sur Vercel, même sans NODE_ENV', () => {
+    const vercel = loadConfig({
+      VERCEL: '1',
+      CORS_ORIGINS: 'https://malekhassouna.github.io',
+      SMTP_USER: 'a@gmail.com',
+      SMTP_PASS: 'x',
+    });
+    expect(vercel.NODE_ENV).toBe('production');
+    expect(vercel.MONGODB_URI).toBeUndefined(); // jamais la base locale en ligne
+    // …donc une configuration incomplète est refusée au lieu de tourner « en développement »
+    expect(() => loadConfig({ VERCEL: '1' })).toThrow(/SMTP_USER et SMTP_PASS sont obligatoires/);
+    expect(loadConfig({ VERCEL: '1', NODE_ENV: 'test' }).NODE_ENV).toBe('test');
+  });
+
   it('refuse une adresse MongoDB invalide', () => {
     expect(() => loadConfig({ MONGODB_URI: 'http://localhost' })).toThrow(/mongodb:\/\//);
   });

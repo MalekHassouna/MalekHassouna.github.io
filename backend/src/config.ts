@@ -77,7 +77,11 @@ const EnvSchema = z
 export type Config = z.infer<typeof EnvSchema>;
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
-  const result = EnvSchema.safeParse(env);
+  // Sur Vercel (variable VERCEL présente), on est en production même sans NODE_ENV :
+  // définir NODE_ENV=production dans Vercel empêcherait l'installation des outils de construction
+  // (typecheck, tests). Ainsi, les vérifications de production s'appliquent toujours en ligne.
+  const input = env.NODE_ENV || !env.VERCEL ? env : { ...env, NODE_ENV: 'production' };
+  const result = EnvSchema.safeParse(input);
   if (!result.success) {
     throw new Error(`Configuration invalide :\n${z.prettifyError(result.error)}`);
   }
