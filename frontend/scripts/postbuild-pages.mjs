@@ -41,6 +41,9 @@ function htmlFiles(dir) {
 let pages = 0;
 for (const file of htmlFiles(DIST)) {
   let html = readFileSync(file, 'utf8');
+  // Fichiers .html qui ne sont pas des pages (ex. fichier de vérification Google Search Console) :
+  // laissés tels quels, Google doit retrouver leur contenu exact
+  if (!/<html[\s>]/i.test(html)) continue;
 
   // Aucun gestionnaire d'événement dans le HTML (onclick=…) : la CSP les bloquerait
   if (/\son[a-z]+\s*=\s*["']/i.test(html)) {
