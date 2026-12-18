@@ -1,3 +1,5 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { App } from './app';
@@ -12,7 +14,7 @@ import { Theme } from './services/theme';
 async function setUp() {
   await TestBed.configureTestingModule({
     imports: [App],
-    providers: [provideRouter(routes)],
+    providers: [provideRouter(routes), provideHttpClient(), provideHttpClientTesting()],
   }).compileComponents();
 }
 
@@ -104,8 +106,111 @@ describe('Accueil', () => {
     el.querySelector<HTMLButtonElement>('#contact button[type="submit"]')!.click();
     await fixture.whenStable();
 
-    expect(el.querySelectorAll('#contact .error').length).toBe(2);
+    expect(el.querySelectorAll('#contact .error').length).toBe(3);
     expect(el.querySelector('#c-name')?.getAttribute('aria-invalid')).toBe('true');
+    expect(el.querySelector('#c-email')?.getAttribute('aria-invalid')).toBe('true');
+    // Rien n'est envoyé tant que le formulaire est invalide
+    TestBed.inject(HttpTestingController).verify();
+  });
+});
+
+describe('Formulaire de contact', () => {
+  beforeEach(setUp);
+
+  async function openForm() {
+    const fixture = TestBed.createComponent(Home);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    const fill = (selector: string, value: string) => {
+      const input = el.querySelector<HTMLInputElement | HTMLTextAreaElement>(selector)!;
+      input.value = value;
+      input.dispatchEvent(new Event('input'));
+    };
+    fill('#c-name', '  Julie Martin ');
+    fill('#c-email', 'julie.martin@entreprise.fr');
+    fill('#c-message', 'Bonjour Malek, parlons d’un poste en IA générative.');
+    const submit = () =>
+      el.querySelector<HTMLButtonElement>('#contact button[type="submit"]')!.click();
+    return { fixture, el, fill, submit, http: TestBed.inject(HttpTestingController) };
+  }
+
+  it('envoie le message à l’API puis affiche la confirmation', async () => {
+    const { fixture, el, submit, http } = await openForm();
+    submit();
+    submit(); // double clic : une seule requête
+    const req = http.expectOne('/api/contact');
+    expect(req.request.method).toBe('POST');
+    expect(req.request.body).toEqual({
+      name: 'Julie Martin',
+      email: 'julie.martin@entreprise.fr',
+      company: '',
+      message: 'Bonjour Malek, parlons d’un poste en IA générative.',
+      lang: 'fr',
+      website: '',
+    });
+    req.flush({ status: 'sent' }, { status: 201, statusText: 'Created' });
+    await fixture.whenStable();
+
+    expect(el.querySelector('#contact .success h3')?.textContent).toContain('Message envoyé');
+    expect(el.querySelector('#c-name')).toBeNull();
+    http.verify();
+  });
+
+  it('propose l’e-mail direct si l’API est indisponible', async () => {
+    const { fixture, el, submit, http } = await openForm();
+    submit();
+    http
+      .expectOne('/api/contact')
+      .flush({ error: 'unavailable' }, { status: 503, statusText: 'Service Unavailable' });
+    await fixture.whenStable();
+
+    const alert = el.querySelector('#contact [role="alert"]');
+    expect(alert?.textContent).toContain('L’envoi n’a pas abouti');
+    expect(alert?.querySelector('a')?.getAttribute('href')).toBe('mailto:' + FR.profile.email);
+    // Les champs restent remplis pour réessayer
+    expect(el.querySelector<HTMLInputElement>('#c-email')?.value).toBe(
+      'julie.martin@entreprise.fr',
+    );
+  });
+
+  it('propose aussi l’e-mail direct si le réseau est coupé', async () => {
+    const { fixture, el, submit, http } = await openForm();
+    submit();
+    http.expectOne('/api/contact').error(new ProgressEvent('error'));
+    await fixture.whenStable();
+    expect(el.querySelector('#contact [role="alert"]')?.textContent).toContain('n’a pas abouti');
+  });
+
+  it('affiche sur le bon champ une erreur renvoyée par l’API', async () => {
+    const { fixture, el, fill, submit, http } = await openForm();
+    submit();
+    http
+      .expectOne('/api/contact')
+      .flush(
+        { error: 'validation_error', fields: { email: 'invalid' } },
+        { status: 400, statusText: 'Bad Request' },
+      );
+    await fixture.whenStable();
+
+    expect(el.querySelector('#c-email')?.getAttribute('aria-invalid')).toBe('true');
+    expect(el.querySelector('#contact [role="alert"]')?.textContent).toContain('à corriger');
+
+    // L'erreur disparaît dès que le visiteur corrige le champ
+    fill('#c-email', 'julie@entreprise.fr');
+    await fixture.whenStable();
+    expect(el.querySelector('#c-email')?.getAttribute('aria-invalid')).toBe('false');
+  });
+
+  it('explique la limite d’envois', async () => {
+    const { fixture, el, submit, http } = await openForm();
+    submit();
+    http
+      .expectOne('/api/contact')
+      .flush({ error: 'too_many_requests' }, { status: 429, statusText: 'Too Many Requests' });
+    await fixture.whenStable();
+    expect(el.querySelector('#contact [role="alert"]')?.textContent).toContain(
+      'plusieurs messages',
+    );
   });
 });
 

@@ -212,6 +212,87 @@
 
 .form .btn {
   justify-self: start;
+
+  &[aria-disabled='true'] {
+    cursor: progress;
+    opacity: 0.85;
+  }
+}
+
+/* Indicateur d'envoi en cours */
+.spinner {
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Champ piège : hors de l'écran (pas display:none, que certains robots repèrent) */
+.hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Échec d'envoi : message et adresse e-mail de secours */
+.alert {
+  padding: 0.85rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--danger) 40%, var(--line));
+  border-left: 3px solid var(--danger);
+  border-radius: var(--radius-s);
+  background: color-mix(in srgb, var(--danger) 7%, var(--surface));
+  font-size: 0.93rem;
+
+  a {
+    color: var(--accent);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Confirmation d'envoi */
+.success {
+  display: grid;
+  justify-items: start;
+  align-content: center;
+  gap: 0.75rem;
+  // Garde une hauteur proche du formulaire : la page ne « saute » pas après l'envoi
+  min-height: 24rem;
+  padding-block: 1rem;
+
+  h3 {
+    font-size: 1.35rem;
+    font-weight: 600;
+  }
+
+  p {
+    color: var(--ink-soft);
+  }
+
+  .btn {
+    margin-top: 0.5rem;
+  }
+}
+
+.s-icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--ok-soft);
+  color: var(--ok);
+  font-size: 1.4rem;
 }
 
 .note {

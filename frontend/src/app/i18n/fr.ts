@@ -376,7 +376,9 @@ const FR_RAW: Content = {
         paragraphs: [
           'Ce site ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience ni de publicité.',
           'Le choix du thème clair ou sombre est enregistré uniquement dans votre navigateur (stockage local) ; il n’est jamais transmis.',
-          'Les informations envoyées par le formulaire de contact servent uniquement à répondre à votre message et ne sont jamais cédées à des tiers.',
+          'Les informations envoyées par le formulaire de contact (nom, e-mail, entreprise et message) servent uniquement à répondre à votre demande. Elles transitent par l’API du site, hébergée par <strong>Vercel Inc.</strong> (440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis ; serveurs à Paris), qui ne les enregistre pas, puis me sont transmises par e-mail via <strong>Gmail</strong> (Google). Je les conserve dans ma messagerie au plus 12 mois, et elles ne sont jamais vendues ni cédées.',
+          'Ces prestataires sont des sociétés américaines certifiées au cadre de protection des données UE–États-Unis (Data Privacy Framework).',
+          'Pour limiter les envois abusifs, votre adresse IP est gardée en mémoire une heure au plus, sans être enregistrée ; l’hébergeur de l’API peut conserver brièvement des journaux techniques (dont l’adresse IP) pour la sécurité du service.',
           'Conformément au RGPD, vous pouvez demander l’accès, la rectification ou la suppression de vos données en écrivant à l’adresse ci-dessus, et adresser une réclamation à la CNIL (cnil.fr).',
         ],
       },
@@ -468,15 +470,27 @@ const FR_RAW: Content = {
       formTitle: 'Écrivez-moi',
       required: 'Les champs marqués d’un astérisque (*) sont obligatoires.',
       name: 'Nom',
+      emailLabel: 'E-mail',
       company: 'Entreprise',
       optional: '(facultatif)',
       message: 'Message',
       nameError: 'Indiquez votre nom.',
+      emailError: 'Indiquez une adresse e-mail valide, pour que je puisse vous répondre.',
       messageError: 'Votre message doit contenir au moins 10 caractères.',
+      honeypot: 'Ne pas remplir ce champ',
       submit: 'Envoyer le message',
-      note: 'Le message s’ouvre dans votre messagerie, prêt à être envoyé.',
-      fallback: 'Si votre messagerie ne s’est pas ouverte, écrivez-moi directement à',
-      subject: 'Contact portfolio',
+      sending: 'Envoi en cours…',
+      sentTitle: 'Message envoyé',
+      sentText:
+        'Merci, votre message est bien arrivé. Je vous réponds au plus vite à l’adresse indiquée.',
+      sendAnother: 'Envoyer un autre message',
+      errorInvalid: 'Certains champs sont à corriger.',
+      errorRateLimited:
+        'Vous avez envoyé plusieurs messages en peu de temps. Réessayez dans une heure, ou écrivez-moi directement à',
+      errorUnavailable:
+        'L’envoi n’a pas abouti. Réessayez dans un instant, ou écrivez-moi directement à',
+      privacy: 'Vos informations servent uniquement à vous répondre.',
+      privacyLink: 'En savoir plus',
     },
     footer: {
       tagline:

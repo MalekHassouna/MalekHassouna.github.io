@@ -1,0 +1,23 @@
+# Services du portfolio en local : `docker compose up -d` lance MongoDB.
+# (L'API sera ajoutée ici lors de la préparation de la mise en ligne.)
+name: portfolio-malek
+
+services:
+  mongo:
+    image: mongo:8
+    restart: unless-stopped
+    # Accessible uniquement depuis cette machine (127.0.0.1), jamais depuis le réseau
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test:
+        ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  # Les messages survivent à l'arrêt et à la suppression du conteneur
+  mongo-data:
