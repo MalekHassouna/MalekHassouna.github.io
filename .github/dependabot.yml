@@ -1,5 +1,9 @@
-# Mises à jour de sécurité automatiques : GitHub propose une pull request
-# quand une dépendance (npm ou action GitHub) a une nouvelle version.
+# Mises à jour automatiques : GitHub propose une pull request quand une dépendance
+# (npm ou action GitHub) a une nouvelle version. Les tests tournent sur chaque PR.
+#
+# - Correctifs et versions mineures : regroupés en UNE pull request par dossier.
+# - Versions majeures : ignorées ici, à faire à la main avec vérification
+#   (ex. Angular impose sa version de TypeScript ; @types/node suit Node 24).
 version: 2
 updates:
   - package-ecosystem: npm
@@ -7,17 +11,29 @@ updates:
     schedule:
       interval: monthly
     groups:
-      angular:
-        patterns: ['@angular/*', '@angular-devkit/*']
-    open-pull-requests-limit: 5
+      site:
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
+    open-pull-requests-limit: 3
 
   - package-ecosystem: npm
     directory: /backend
     schedule:
       interval: monthly
-    open-pull-requests-limit: 5
+    groups:
+      api:
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
+    open-pull-requests-limit: 3
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
+    groups:
+      actions:
+        patterns: ['*']
